@@ -1,0 +1,135 @@
+# ======================================================
+# CORE: Motor de Gestão Macro e Atributos RPG (vFinal)
+# LÊ DADOS DO ARQUIVO: database_rpg_core.sk
+# ======================================================
+
+# --- Funções de Nível e Progressão ---
+function calcularNivel(p: player) :: number:
+    set {_xp} to {xp.global::%{_p}%} ? 0
+    return floor(sqrt({_xp} / 500)) + 1
+
+function getXPParaNivel(n: number) :: number:
+    return ({_n} - 1)^2 * 500
+
+function checkLevelUp(p: player):
+    set {_old_level} to {level::%{_p}%} ? 1
+    set {level::%{_p}%} to calcularNivel({_p})
+    
+    if {level::%{_p}%} > {_old_level}:
+        launch "BALL" firework at {_p} timed 1 with colors "YELLOW" and "WHITE"
+        send title "<#f1c40f>⭐ NÍVEL %{level::%{_p}%}% ⭐" with subtitle "<#bdc3c7>Sua lenda cresce..." to {_p} for 5 seconds
+        play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
+        applyAtributos({_p})
+
+# --- Sistema de XP Universal ---
+function addGlobalXP(p: player, amount: number, type: text, msg: text = ""):
+    add {_amount} to {xp.global::%{_p}%}
+    add {_amount} to {xp.daily::%{_p}%}
+    
+    # Categorização para o Perfil
+    if {_type} is "COMBAT":
+        add {_amount} to {xp.cat.combat::%{_p}%}
+        set {_s} to "entity.experience_orb.pickup"
+    else if {_type} is "MINING":
+        add {_amount} to {xp.cat.mining::%{_p}%}
+        set {_s} to "block.note_block.bit"
+    else if {_type} is "EXPLORE":
+        add {_amount} to {xp.cat.explore::%{_p}%}
+        set {_s} to "entity.player.levelup"
+    else if {_type} is "CRAFT":
+        add {_amount} to {xp.cat.craft::%{_p}%}
+        set {_s} to "block.anvil.use"
+    else if {_type} is "WOOD":
+        add {_amount} to {xp.cat.wood::%{_p}%}
+        set {_s} to "block.wood.break"
+    else if {_type} is "MISSION":
+        set {_s} to "ui.toast.challenge_complete"
+
+    play sound "%{_s}%" with pitch 1.2 to {_p}
+    
+    # Feedback e Histórico
+    set {_final_msg} to {_msg} is "" ? "XP Ganho: %{_type}%" : {_msg}
+    send action bar "<#2ecc71>+%{_amount}% XP <#7f8c8d>| <#f1c40f>%{_final_msg}%" to {_p}
+    
+    add "<#7f8c8d>[%now%] <#f1c40f>%{_final_msg}% <#2ecc71>(+%{_amount}% XP)" to {history::%{_p}%::*}
+    if size of {history::%{_p}%::*} > 30:
+        remove first element of {history::%{_p}%::*}
+    checkLevelUp({_p})
+
+# --- Aplicação Dinâmica de Atributos (Lendo DB Global) ---
+function applyAtributos(p: player):
+    set {_lv} to {level::%{_p}%}
+    
+    # Lógica de HP baseada nas variáveis carregadas pelo DATABASE
+    # Se a DB não carregou, usa padrão 10
+    
+    # LENDÁRIO (Rank 5)
+    if {_lv} >= {db.rank.5.5.lvl}:
+        set max health of {_p} to (10 + {db.rank.5.5.hp})
+    else if {_lv} >= {db.rank.5.1.lvl}:
+        set max health of {_p} to (10 + {db.rank.5.1.hp})
+        
+    # VETERANO (Rank 4)
+    else if {_lv} >= {db.rank.4.1.lvl}:
+        set max health of {_p} to (10 + {db.rank.4.1.hp})
+        apply resistance 1 to {_p} for 999 days
+        
+    # GUERREIRO (Rank 3)
+    else if {_lv} >= {db.rank.3.1.lvl}:
+        set max health of {_p} to (10 + {db.rank.3.1.hp})
+        
+    # AVENTUREIRO (Rank 2)
+    else if {_lv} >= {db.rank.2.1.lvl}:
+        set max health of {_p} to (10 + {db.rank.2.1.hp})
+        apply speed 1 to {_p} for 999 days
+        
+    # INICIANTE (Rank 1)
+    else if {_lv} >= {db.rank.1.5.lvl}:
+        set max health of {_p} to (10 + {db.rank.1.5.hp})
+    else:
+        set max health of {_p} to 10
+
+# --- Bloqueio de Segurança ---
+on inventory click:
+    if name of event-inventory contains "PAINEL" or "ESTATÍSTICAS" or "HERÓI" or "JORNADA" or "METAS" or "CENTRAL":
+        cancel event
+        if cursor item is not air:
+            set cursor item to air
+
+# --- Motor de Missões ---
+function getMissaoSecundaria(p: player) :: text:
+    return {mission::%{_p}%} ? "Fale com o /ajuda para iniciar"
+
+# --- Loop de Gestão de Títulos (Lendo DB Global) ---
+every 5 seconds:
+    loop all players:
+        set {level::%loop-player%} to calcularNivel(loop-player)
+        applyAtributos(loop-player)
+        set {_lv} to {level::%loop-player%}
+        
+        # O arquivo database deve exportar os nomes nas options {@rank_X_X_name}
+        # Aqui lemos as variaveis {db.rank.X.X.name}
+        
+        # Rank 5
+        if {_lv} >= {db.rank.5.5.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.5.5.name}
+        else if {_lv} >= {db.rank.5.1.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.5.1.name}
+            
+        # Rank 4
+        else if {_lv} >= {db.rank.4.1.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.4.1.name}
+            
+        # Rank 3
+        else if {_lv} >= {db.rank.3.1.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.3.1.name}
+            
+        # Rank 2
+        else if {_lv} >= {db.rank.2.1.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.2.1.name}
+            
+        # Rank 1
+        else if {_lv} >= {db.rank.1.5.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.1.5.name}
+        else:
+            set {title.rank::%loop-player%} to "Iniciante"

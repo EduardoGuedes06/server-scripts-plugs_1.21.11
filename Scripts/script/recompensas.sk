@@ -1,0 +1,50 @@
+# ======================================================
+# RECOMPENSAS: Motor de Bonificação RPG
+# Recebe ordens do eventos.sk e distribui prêmios
+# ======================================================
+
+function darRecompensa(p: player, tipo: text, valor: text, motivo: text):
+    
+    # --- LÓGICA DE XP ---
+    if {_tipo} is "XP":
+        # Converte o texto "500" para número 500. Se falhar, usa 0.
+        set {_n} to {_valor} parsed as number ? 0
+        
+        # Chama o CORE para processar o XP (Nível, Barra, Histórico)
+        # O tipo "QUEST" define o som e ícone no Core
+        addGlobalXP({_p}, {_n}, "MISSION", "Concluiu: %{_motivo}%")
+        
+        # Mensagem extra no chat para reforçar a conquista
+        send "" to {_p}
+        send " <#f1c40f>🏆 <b>RECOMPENSA RECEBIDA!</b>" to {_p}
+        send " <#bdc3c7>Motivo: %{_motivo}%" to {_p}
+        send " <#2ecc71>+%{_n}% XP" to {_p}
+        send "" to {_p}
+
+    # --- LÓGICA DE ITENS (Kits) ---
+    else if {_tipo} is "ITEM":
+        
+        if {_valor} is "KIT_FERREIRO":
+            give 1 furnace to {_p}
+            give 32 coal to {_p}
+            give 1 iron pickaxe named "<#74b9ff>Picareta de Aprendiz" to {_p}
+            give 1 iron chestplate named "<#74b9ff>Peitoral de Aprendiz" to {_p}
+            set {_nome_kit} to "Kit de Ferreiro"
+        
+        else if {_valor} is "KIT_EXPLORADOR":
+            give 1 compass named "<#55efc4>Bússola do Destino" to {_p}
+            give 1 spyglass to {_p}
+            give 64 bread to {_p}
+            give 1 golden boots named "<#55efc4>Botas Velozes" to {_p}
+            set {_nome_kit} to "Kit de Explorador"
+            
+        # Feedback de Item
+        send "" to {_p}
+        send " <#f1c40f>📦 <b>ITEM RECEBIDO!</b>" to {_p}
+        send " <#bdc3c7>Você abriu o: <#f1c40f>%{_nome_kit}%" to {_p}
+        send "" to {_p}
+
+    # --- EFEITOS ESPECIAIS (A Cereja do Bolo) ---
+    play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
+    # Efeito visual de "Explosão de Itens" ou Totem
+    show 50 "totem_of_undying" particles at {_p}'s location offset by 0.5, 1, 0.5

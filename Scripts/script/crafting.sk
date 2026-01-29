@@ -1,0 +1,38 @@
+# ======================================================
+# CRAFTING: Sistema de Engenharia e Encantamentos
+# ======================================================
+
+on craft:
+    set {_item} to event-item
+    
+    # 🔴 MUITO RAROS / ENDGAME
+    if {_item} is netherite ingot or netherite chestplate or netherite pickaxe or beacon or respawn anchor:
+        add 1 to {craft.epic::%player%}
+        addGlobalXP(player, 2500, "CRAFT", "Engenharia: Criou %{_item}%")
+        broadcast " <#a29bfe>🛠 <#f1c40f>%player% <#bdc3c7>alcançou o ápice da engenharia: <#a29bfe>%{_item}%!"
+
+    # 🟠 RAROS
+    else if {_item} is diamond chestplate or diamond pickaxe or ender chest or enchantment table or golden apple:
+        add 1 to {craft.rare::%player%}
+        addGlobalXP(player, 500, "CRAFT", "Engenharia: Criou %{_item}%")
+
+    # 🟡 INCOMUNS
+    else if {_item} is iron chestplate or anvil or hopper or observer or piston:
+        addGlobalXP(player, 50, "CRAFT")
+
+    # 🟢 COMUNS
+    else if {_item} is crafting table or furnace or chest or stone pickaxe:
+        addGlobalXP(player, 5, "CRAFT")
+
+on enchant:
+    # --- SISTEMA DE ENCANTAMENTO ---
+    # Ganha XP baseado no nível do encantamento aplicado
+    set {_level} to enchantment level
+    set {_xp_enchant} to ({_level} * 100)
+    
+    add 1 to {enchant.total::%player%}
+    addGlobalXP(player, {_xp_enchant}, "ENCHANT", "Encantou item (Nível %{_level}%)")
+    
+    # Feedback visual de magia
+    show 15 "witch_magic" particles at player's location
+    play sound "item.enchant.loreline" with pitch 1.2 to player

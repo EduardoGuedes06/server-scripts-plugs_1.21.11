@@ -1,0 +1,155 @@
+# ======================================================
+# PERFIL.SK — Painel do Herói & Glossário Detalhado (v6.0)
+# Requer: Core, Database e Eventos (vFinal)
+# ======================================================
+
+command /perfil [<text>]:
+    aliases: /status
+    trigger:
+        set {_gui} to a new chest inventory with 6 rows named "<#f1c40f><b>PAINEL DO HERÓI</b>"
+        
+        # --- DECORAÇÃO (Bordas) ---
+        set {_border::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+        loop {_border::*}:
+            set slot loop-value of {_gui} to gray stained glass pane named " "
+
+        # --- DADOS DO JOGADOR ---
+        set {_xp_atual} to {xp.global::%player%} ? 0
+        set {_prox_lvl} to {level::%player%} + 1
+        set {_xp_total_prox} to getXPParaNivel({_prox_lvl})
+        set {_falta} to {_xp_total_prox} - {_xp_atual}
+        
+        # --- SLOT 13: IDENTIDADE ---
+        set slot 13 of {_gui} to player's skull named "<#f1c40f><b>%player%</b>" with lore "", " <#bdc3c7>Rank: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", " <#bdc3c7>Nível: <#f1c40f>%{level::%player%}%", "", " <#55efc4>📊 <b>MARCO DE EVOLUÇÃO:</b>", " <#bdc3c7>Progresso: <#2ecc71>%{_xp_atual}%<#7f8c8d>/<#2ecc71>%{_xp_total_prox}% XP", " <#bdc3c7>Faltam: <#e74c3c>%{_falta}% XP para o Lvl %{_prox_lvl}%", ""
+
+        # --- SLOT 4: ÁRVORE DE TÍTULOS ---
+        set slot 4 of {_gui} to gold ingot named "<#f1c40f><b>ÁRVORE DE TÍTULOS</b>" with lore "", " <#bdc3c7>Seu Título: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", "", " <#e67e22>PRÓXIMOS DESBLOQUEIOS:", " <#bdc3c7>• Nível %{db.rank.2.1.lvl}%: <#f1c40f>%{db.rank.2.1.name}%", " <#bdc3c7>• Nível %{db.rank.3.1.lvl}%: <#f1c40f>%{db.rank.3.1.name}%", " <#bdc3c7>• Nível %{db.rank.4.1.lvl}%: <#f1c40f>%{db.rank.4.1.name}%", "", " <#2ecc71>➜ Clique para ver a progressão completa"
+
+        # --- SLOT 22: DIÁRIO DE VIAGEM ---
+        set {_s_count} to {struct_count::%player%} ? 0 
+        set slot 22 of {_gui} to map named "<#55efc4><b>DIÁRIO DE VIAGEM</b>" with lore "", " <#bdc3c7>Locais Descobertos: <#f1c40f>%{_s_count}%", "", " <#7f8c8d>Acesse as coordenadas das vilas", " <#7f8c8d>e templos que você explorou.", "", " <#2ecc71>➜ Clique para abrir o Diário"
+
+        # --- SLOT 29: GLOSSÁRIO DE MINERAÇÃO (Novo) ---
+        set slot 29 of {_gui} to netherite pickaxe named "<#3498db><b>GLOSSÁRIO DE MINERAÇÃO</b>" with lore "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de tudo que você já minerou.", "", " <#7f8c8d>XP Total Mineração: <#f1c40f>%{xp.cat.mining::%player%} ? 0%", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+
+        # --- SLOT 31: BESTIÁRIO DE COMBATE (Novo) ---
+        set {_kills} to {stats.kills.players::%player%} ? 0
+        set {_deaths} to {total_deaths::%player%} ? 0
+        set {_kd} to ({_kills} / (max(1, {_deaths})))
+        
+        set slot 31 of {_gui} to netherite sword named "<#e74c3c><b>BESTIÁRIO DE COMBATE</b>" with lore "", " <#bdc3c7>K/D Ratio: <#e74c3c>%{_kd}%", " <#bdc3c7>Mortes: <#c0392b>%{_deaths}%", "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de todas as suas vítimas.", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+
+        # --- SLOT 33: ENGENHARIA ---
+        set slot 33 of {_gui} to crafting table named "<#a29bfe><b>ENGENHARIA E ARCANISMO</b>" with lore "", " <#7f8c8d>XP Acumulado:", " <#bdc3c7>• Engenharia: <#f1c40f>%{xp.cat.craft::%player%} ? 0%", ""
+
+        # --- SLOT 40: CRÔNICAS RECENTES ---
+        set {_h::*} to {history::%player%::*}
+        set slot 40 of {_gui} to book named "<#fab1a0><b>CRÔNICAS RECENTES</b>" with lore "", (reversed {_h::*}), ""
+
+        open {_gui} to player
+
+# ======================================================
+# LÓGICA DE CLIQUE (NAVEGAÇÃO)
+# ======================================================
+on inventory click:
+    if name of event-inventory contains "PAINEL DO HERÓI":
+        cancel event
+        if index of event-slot is 4:
+            execute player command "/metas"
+        if index of event-slot is 22:
+            execute player command "/estruturas"
+        if index of event-slot is 29:
+            openMiningDetail(player)
+        if index of event-slot is 31:
+            openCombatDetail(player)
+            
+    # Bloqueia cliques nos sub-menus também
+    if name of event-inventory contains "Bestiário" or "Glossário" or "ÁRVORE DE TÍTULOS":
+        cancel event
+        if event-item is arrow named "<#f1c40f>Voltar":
+            execute player command "/perfil"
+
+# ======================================================
+# MENUS SECUNDÁRIOS (FUNÇÕES)
+# ======================================================
+
+# --- COMBATE DETALHADO ---
+function openCombatDetail(p: player):
+    set {_gui} to a new chest inventory with 6 rows named "<#e74c3c><b>BESTIÁRIO DE COMBATE</b>"
+    set {_slot} to 0
+    
+    # Varre a Database para criar o menu dinamicamente
+    loop indices of {db.xp::*}:
+        # Filtra para não mostrar blocos/itens, apenas mobs
+        if loop-value does not contain "ore" or "debris" or "scrap" or "tool" or "armor" or "table" or "beacon":
+            
+            # Pega o dado específico salvo pelo eventos.sk
+            set {_qtd} to {stats.mob::%{_p}%::%loop-value%} ? 0
+            
+            if {_qtd} > 0:
+                set {_xp_unit} to {db.xp::%loop-value%}
+                set {_xp_total} to {_qtd} * {_xp_unit}
+                
+                # Tenta usar o ovo do mob como ícone, senão usa espada
+                set {_icon} to ("%loop-value% spawn egg" parsed as item) ? iron sword
+                
+                set slot {_slot} of {_gui} to {_icon} named "<#e74c3c><b>%loop-value%</b>" with lore "", " <#bdc3c7>Abates: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71>+%{_xp_total}% XP", ""
+                add 1 to {_slot}
+    
+    if {_slot} is 0:
+        set slot 22 of {_gui} to barrier named "<#c0392b>Nenhum registro" with lore " <#7f8c8d>O Bestiário está vazio.", " <#7f8c8d>Vá caçar algo!"
+        
+    set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar"
+    open {_gui} to {_p}
+
+# --- MINERAÇÃO DETALHADA ---
+function openMiningDetail(p: player):
+    set {_gui} to a new chest inventory with 6 rows named "<#3498db><b>GLOSSÁRIO DE MINERAÇÃO</b>"
+    set {_slot} to 0
+    
+    loop indices of {db.xp::*}:
+        # Filtra apenas o que É minério/bloco valioso
+        if loop-value contains "ore" or "debris" or "scrap":
+            
+            set {_qtd} to {stats.block::%{_p}%::%loop-value%} ? 0
+            
+            if {_qtd} > 0:
+                set {_xp_unit} to {db.xp::%loop-value%}
+                set {_xp_total} to {_qtd} * {_xp_unit}
+                
+                # Formata nome para achar o ícone (iron_ore -> iron ore)
+                set {_item_name} to loop-value
+                replace all "_" with " " in {_item_name}
+                set {_icon} to ({_item_name} parsed as item) ? bedrock
+                
+                set slot {_slot} of {_gui} to {_icon} named "<#3498db><b>%loop-value%</b>" with lore "", " <#bdc3c7>Minerados: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71>+%{_xp_total}% XP", ""
+                add 1 to {_slot}
+                
+    if {_slot} is 0:
+        set slot 22 of {_gui} to barrier named "<#c0392b>Nenhum registro" with lore " <#7f8c8d>O Glossário está vazio.", " <#7f8c8d>Vá minerar algo!"
+
+    set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar"
+    open {_gui} to {_p}
+
+# --- MENU DE METAS ---
+command /metas:
+    trigger:
+        set {_m} to a new chest inventory with 5 rows named "<#f1c40f><b>ÁRVORE DE TÍTULOS</b>"
+        
+        # Rank 1: Iniciante
+        set slot 10 of {_m} to wooden sword named "<#55efc4>%{db.rank.1.1.name}% (I ao V)" with lore "", " <#bdc3c7>Nível 1 a 10", " <#bdc3c7>O início da jornada.", ""
+        
+        # Rank 2: Aventureiro
+        set slot 19 of {_m} to stone sword named "<#74b9ff>%{db.rank.2.1.name}% (I ao V)" with lore "", " <#bdc3c7>Requisito: Nível %{db.rank.2.1.lvl}%", " <#bdc3c7>Bônus: <#f1c40f>Speed I & +HP", ""
+        
+        # Rank 3: Guerreiro
+        set slot 28 of {_m} to iron sword named "<#f1c40f>%{db.rank.3.1.name}% (I ao V)" with lore "", " <#bdc3c7>Requisito: Nível %{db.rank.3.1.lvl}%", " <#bdc3c7>Bônus: <#f1c40f>+10 HP (Corações)", ""
+        
+        # Rank 4: Veterano
+        set slot 37 of {_m} to diamond sword named "<#a29bfe>%{db.rank.4.1.name}% (I ao V)" with lore "", " <#bdc3c7>Requisito: Nível %{db.rank.4.1.lvl}%", " <#bdc3c7>Bônus: <#f1c40f>Resistência Permanente", ""
+
+        # Rank 5: Lendário
+        set slot 24 of {_m} to netherite sword named "<#e74c3c><b>%{db.rank.5.1.name}% (O Ápice)</b>" with lore "", " <#bdc3c7>Requisito: Nível %{db.rank.5.1.lvl}%", " <#bdc3c7>Status: <#e74c3c>Semideus do Servidor", ""
+        
+        set slot 40 of {_m} to arrow named "<#f1c40f>Voltar"
+        open {_m} to player

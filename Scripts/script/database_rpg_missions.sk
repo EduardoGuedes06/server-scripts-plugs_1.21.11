@@ -1,0 +1,190 @@
+# ======================================================
+# DATABASE RPG MISSIONS (.sk)
+# Lógica de Controle de Missões (CORRIGIDO)
+# ======================================================
+
+options:
+    mission_prefix: &6[MISSÃO]&7
+    mission_complete_prefix: &a[✔]&7
+
+# ======================================================
+# FUNÇÕES BASE
+# ======================================================
+
+function reset_mission(p: player):
+    delete {mission.progress::%{_p}%::*}
+
+function complete_mission(p: player, reward: number, next: text):
+    send "{@mission_complete_prefix} <#2ecc71>Missão Concluída!" to {_p}
+    
+    # CORREÇÃO CRÍTICA: Usa a função do CORE para dar XP e Upar de Nível
+    addGlobalXP({_p}, {_reward}, "MISSION", "Missão Completada")
+    
+    reset_mission({_p})
+    if {_next} is not "none":
+        wait 1 second
+        start_mission({_p}, {_next})
+    else:
+        send "{@mission_prefix} <#f1c40f>Você concluiu todas as missões disponíveis!" to {_p}
+
+function start_mission(p: player, id: text):
+    set {mission::%{_p}%} to {_id}
+    reset_mission({_p})
+    
+    # Chama a função específica para enviar o texto (gambiarra organizada)
+    if {_id} is "iniciante_1":
+        start_iniciante_1({_p})
+    else if {_id} is "iniciante_2":
+        start_iniciante_2({_p})
+    else if {_id} is "iniciante_3":
+        start_iniciante_3({_p})
+    else if {_id} is "iniciante_4":
+        start_iniciante_4({_p})
+    else if {_id} is "iniciante_5":
+        start_iniciante_5({_p})
+    # ... Aventureiro
+    else if {_id} is "aventureiro_1":
+        start_aventureiro_1({_p})
+    else if {_id} is "aventureiro_2":
+        start_aventureiro_2({_p})
+    else if {_id} is "aventureiro_3":
+        start_aventureiro_3({_p})
+    else if {_id} is "aventureiro_4":
+        start_aventureiro_4({_p})
+    else if {_id} is "aventureiro_5":
+        start_aventureiro_5({_p})
+    # ... Guerreiro
+    else if {_id} is "guerreiro_1":
+        start_guerreiro_1({_p})
+    else if {_id} is "guerreiro_2":
+        start_guerreiro_2({_p})
+    else if {_id} is "guerreiro_3":
+        start_guerreiro_3({_p})
+    else if {_id} is "guerreiro_4":
+        start_guerreiro_4({_p})
+    else if {_id} is "guerreiro_5":
+        start_guerreiro_5({_p})
+    # ... Veterano
+    else if {_id} is "veterano_1":
+        start_veterano_1({_p})
+    else if {_id} is "veterano_2":
+        start_veterano_2({_p})
+    else if {_id} is "veterano_3":
+        start_veterano_3({_p})
+    else if {_id} is "veterano_4":
+        start_veterano_4({_p})
+    else if {_id} is "veterano_5":
+        start_veterano_5({_p})
+    # ... Lendário
+    else if {_id} is "lendario_1":
+        start_lendario_1({_p})
+    else if {_id} is "lendario_2":
+        start_lendario_2({_p})
+    else if {_id} is "lendario_3":
+        start_lendario_3({_p})
+    else if {_id} is "lendario_4":
+        start_lendario_4({_p})
+    else if {_id} is "lendario_5":
+        start_lendario_5({_p})
+
+# ======================================================
+# TEXTOS DAS MISSÕES
+# ======================================================
+
+function start_iniciante_1(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Corte 5 troncos de madeira." to {_p}
+
+function start_iniciante_2(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Quebre 10 pedras." to {_p}
+
+function start_iniciante_3(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 3 zumbis." to {_p}
+
+function start_iniciante_4(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Cozinhe 10 alimentos." to {_p}
+
+function start_iniciante_5(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Coloque 10 tochas." to {_p}
+
+# --- AVENTUREIRO ---
+function start_aventureiro_1(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Minere 10 ferros." to {_p}
+
+function start_aventureiro_2(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 10 esqueletos." to {_p}
+
+function start_aventureiro_3(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Minere 10 redstones." to {_p}
+
+function start_aventureiro_4(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Encontre uma vila (clique num villager)." to {_p}
+
+function start_aventureiro_5(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Encante 1 item." to {_p}
+
+# --- GUERREIRO ---
+function start_guerreiro_1(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 25 zumbis." to {_p}
+
+function start_guerreiro_2(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 10 creepers." to {_p}
+
+function start_guerreiro_3(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 5 blazes." to {_p}
+
+function start_guerreiro_4(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Mate 10 endermans." to {_p}
+
+function start_guerreiro_5(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Vista uma armadura de diamante completa." to {_p}
+
+# --- VETERANO ---
+function start_veterano_1(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Crie 12 Olhos do Fim." to {_p}
+
+function start_veterano_2(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Entre no portal do End." to {_p}
+
+function start_veterano_3(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Derrote o Ender Dragon." to {_p}
+
+function start_veterano_4(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Encontre uma End City." to {_p}
+
+function start_veterano_5(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Obtenha uma Elytra." to {_p}
+
+# --- LENDÁRIO ---
+function start_lendario_1(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Minere 5 Detritos Ancestrais." to {_p}
+
+function start_lendario_2(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Crie 1 lingote de Netherite." to {_p}
+
+function start_lendario_3(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Derrote o Wither." to {_p}
+
+function start_lendario_4(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Construa um Beacon (coloque no chão)." to {_p}
+
+function start_lendario_5(p: player):
+    send "{@mission_prefix} <#f1c40f>Objetivo: Derrote o Warden." to {_p}
+
+# ======================================================
+# INÍCIO AUTOMÁTICO
+# ======================================================
+
+on first join:
+    # Pequeno delay para garantir que o player carregou
+    wait 5 seconds
+    start_mission(player, "iniciante_1")
+
+# Comando de debug caso alguém bugue
+command /resetarmissoes:
+    permission: admin.rpg
+    trigger:
+        start_mission(player, "iniciante_1")
+        send "&cSuas missões foram reiniciadas."
+
+on skript load:
+    send "&a[RPG] database_rpg_missions.sk carregado com sucesso!" to console

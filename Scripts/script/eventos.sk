@@ -1,0 +1,251 @@
+# ======================================================
+# EVENTOS.SK: Sensor Universal + Missões + Stats (v6.0)
+# Integração: Lê Database, Alimenta Perfil, Avança Missões
+# ======================================================
+
+options:
+    mission_prefix: &6[MISSÃO]&7
+
+# --- FUNÇÃO AUXILIAR (Necessária para as Missões) ---
+function add_progress(p: player, key: text, amount: number, goal: number, next: text, reward: number):
+    add {_amount} to {mission.progress::%{_p}%::%{_key}%}
+    send action bar "{@mission_prefix} <#f1c40f>Progresso: %{mission.progress::%{_p}%::%{_key}%}%/%{_goal}%" to {_p}
+    if {mission.progress::%{_p}%::%{_key}%} >= {_goal}:
+        complete_mission({_p}, {_reward}, {_next})
+
+# ------------------------------------------------------
+# MORTE / COMBATE
+# ------------------------------------------------------
+on death:
+    if victim is a player:
+        add 1 to {total_deaths::%victim%}
+        send title "<#c0392b>☠ VOCÊ MORREU ☠" with subtitle "<#7f8c8d>Cicatrizes: <#c0392b>%{total_deaths::%victim%}%" to victim for 4 seconds
+        if attacker is a player:
+            add 1 to {stats.kills.players::%attacker%}
+            addGlobalXP(attacker, 200, "COMBAT", "Abateu %victim%")
+
+    else if attacker is a player:
+        add 1 to {stats.kills.total::%attacker%}
+        
+        # [NOVO] RASTREAMENTO DETALHADO (Para o Bestiário do Perfil funcionar)
+        add 1 to {stats.mob::%attacker%::%victim%}
+
+        # SENSOR UNIVERSAL (Lê DB)
+        if {db.xp::%victim%} is set:
+            set {_xp} to {db.xp::%victim%}
+            addGlobalXP(attacker, {_xp}, "COMBAT", "Matou %victim%")
+        else:
+            addGlobalXP(attacker, 1, "COMBAT", "Matou %victim%")
+
+        # CLASSIFICAÇÃO E MISSÕES
+        if victim is ender dragon or wither or warden or elder guardian:
+            add 1 to {stats.kills.bosses::%attacker%}
+            broadcast "<#e74c3c>⚔ <#f1c40f>%attacker% derrotou a Lenda: %victim%!"
+            
+            # Recompensa Boss
+            if {stats.kills.bosses::%attacker%} is 1:
+                darRecompensa(attacker, "XP", "10000", "Fim da Jornada")
+
+            # Missões de Boss
+            if {mission::%attacker%} is "veterano_3" and victim is ender dragon:
+                add_progress(attacker, "dragon", 1, 1, "veterano_4", 2000)
+            if {mission::%attacker%} is "lendario_3" and victim is wither:
+                add_progress(attacker, "wither", 1, 1, "lendario_4", 5000)
+            if {mission::%attacker%} is "lendario_5" and victim is warden:
+                add_progress(attacker, "warden", 1, 1, "none", 10000)
+
+        # Raros e Missões Específicas
+        else if victim is blaze:
+            add 1 to {stats.kills.blaze::%attacker%}
+            if {stats.kills.blaze::%attacker%} is 1:
+                darRecompensa(attacker, "XP", "2000", "Fase 5")
+
+            if {mission::%attacker%} is "guerreiro_3":
+                add_progress(attacker, "blaze", 1, 5, "guerreiro_4", 700)
+
+        else if victim is zombie:
+            add 1 to {stats.kills.monsters::%attacker%}
+            if {mission::%attacker%} is "iniciante_3":
+                add_progress(attacker, "zombie", 1, 3, "iniciante_4", 100)
+            else if {mission::%attacker%} is "guerreiro_1":
+                add_progress(attacker, "zombie", 1, 25, "guerreiro_2", 500)
+
+        else if victim is skeleton:
+            add 1 to {stats.kills.monsters::%attacker%}
+            if {mission::%attacker%} is "aventureiro_2":
+                add_progress(attacker, "skeleton", 1, 10, "aventureiro_3", 400)
+
+        else if victim is creeper:
+            add 1 to {stats.kills.monsters::%attacker%}
+            if {mission::%attacker%} is "guerreiro_2":
+                add_progress(attacker, "creeper", 1, 10, "guerreiro_3", 600)
+        
+        else if victim is enderman:
+            add 1 to {stats.kills.rare::%attacker%}
+            if {mission::%attacker%} is "guerreiro_4":
+                add_progress(attacker, "enderman", 1, 10, "guerreiro_5", 800)
+
+        # Categorização Geral (Fallback)
+        else if victim is witch or ghast or piglin brute or guardian or evoker or shulker or ravager or phantom:
+            add 1 to {stats.kills.rare::%attacker%}
+        else if victim is spider or drowned or pillager or vindicator or husk or stray or cave spider or slime:
+            add 1 to {stats.kills.monsters::%attacker%}
+        else if victim is cow or pig or sheep or chicken or rabbit:
+            add 1 to {stats.kills.animals::%attacker%}
+
+# ------------------------------------------------------
+# QUEBRA DE BLOCOS / MINERAÇÃO
+# ------------------------------------------------------
+on break:
+    if player's gamemode is survival:
+        set {_block_name} to "%event-block%"
+        replace all " " with "_" in {_block_name}
+
+        # [NOVO] RASTREAMENTO DETALHADO (Para o Glossário do Perfil)
+        add 1 to {stats.block::%player%::%{_block_name}%}
+
+        # SENSOR UNIVERSAL
+        if {db.xp::%{_block_name}%} is set:
+            addGlobalXP(player, {db.xp::%{_block_name}%}, "MINING", "Minerou %event-block%")
+            
+        # GATILHOS DE MISSÃO
+        else if event-block is any log:
+            addGlobalXP(player, 3, "WOOD", "Coletou madeira")
+            add 1 to {m.wood::%player%}
+            if {mission::%player%} is "iniciante_1":
+                add_progress(player, "log", 1, 5, "iniciante_2", 50)
+            if {m.wood::%player%} is 16 and {recompensa.fase1::%player%} is not set:
+                set {recompensa.fase1::%player%} to true
+                darRecompensa(player, "ITEM", "KIT_EXPLORADOR", "Fase 1")
+                
+        else if event-block is iron ore or deepslate iron ore:
+            add 1 to {m.iron::%player%}
+            if {mission::%player%} is "aventureiro_1":
+                add_progress(player, "iron", 1, 10, "aventureiro_2", 300)
+            if {m.iron::%player%} is 32 and {recompensa.fase3::%player%} is not set:
+                set {recompensa.fase3::%player%} to true
+                darRecompensa(player, "ITEM", "KIT_FERREIRO", "Fase 3")
+        
+        else if event-block is stone and {mission::%player%} is "iniciante_2":
+             add_progress(player, "stone", 1, 10, "iniciante_3", 75)
+             
+        else if event-block is redstone ore or deepslate redstone ore:
+             if {mission::%player%} is "aventureiro_3":
+                add_progress(player, "redstone", 1, 10, "aventureiro_4", 500)
+                
+        else if event-block is ancient debris:
+             add 1 to {m.netherite::%player%}
+             if {mission::%player%} is "lendario_1":
+                add_progress(player, "debris", 1, 5, "lendario_2", 3000)
+             if {m.netherite::%player%} is 1:
+                darRecompensa(player, "XP", "5000", "Fase 8")
+
+# ------------------------------------------------------
+# CRAFT / ENGENHARIA (INTEGRADA)
+# ------------------------------------------------------
+on craft:
+    set {_item} to event-item
+    set {_nome_db} to "craft_%{_item}%"
+    replace all " " with "_" in {_nome_db}
+    
+    # Tenta pegar valor do banco. Se falhar, usa 5.
+    if {db.xp::%{_nome_db}%} is set:
+        set {_xp} to {db.xp::%{_nome_db}%}
+    else:
+        set {_xp} to 5
+
+    # Lógica de Itens Épicos
+    if {_item} is netherite ingot or netherite chestplate or netherite pickaxe or beacon or respawn anchor:
+        add 1 to {craft.epic::%player%}
+        if {_xp} is 5:
+            set {_xp} to 2500
+        addGlobalXP(player, {_xp}, "CRAFT", "Engenharia Épica: %{_item}%")
+        
+        # Missão Lendária
+        if {mission::%player%} is "lendario_2" and {_item} is netherite ingot:
+            add_progress(player, "netherite", 1, 1, "lendario_3", 3500)
+
+    else if {_item} is eye of ender:
+        if {mission::%player%} is "veterano_1":
+            add_progress(player, "eye", 1, 12, "veterano_2", 1200)
+        addGlobalXP(player, 50, "CRAFT", "Criou Olho do Fim")
+
+    else:
+        # Evita spam
+        if {_item} is any tool or any armor or enchantment table or anvil or chest or furnace:
+            addGlobalXP(player, {_xp}, "CRAFT", "Criou %{_item}%")
+            # Dá um XP simbólico genérico para o resto
+            addGlobalXP(player, 2, "CRAFT", "Criou %event-item%")
+
+# ------------------------------------------------------
+# INTERAÇÕES EXTRAS & MISSÕES
+# ------------------------------------------------------
+on enchant:
+    set {_level} to enchantment level
+    set {_xp_enchant} to ({_level} * 100)
+    add 1 to {enchant.total::%player%}
+    addGlobalXP(player, {_xp_enchant}, "ENCHANT", "Encantou item")
+    
+    if {mission::%player%} is "aventureiro_5":
+        add_progress(player, "enchant", 1, 1, "guerreiro_1", 800)
+
+on anvil use:
+    addGlobalXP(player, 50, "ANVIL", "Usou bigorna")
+
+on portal:
+    if event-world is nether:
+        addGlobalXP(player, {db.xp::enter_nether}, "EXPLORE", "Entrou no Nether")
+    else if event-world is the end:
+        addGlobalXP(player, {db.xp::enter_end}, "EXPLORE", "Entrou no End")
+        if {mission::%player%} is "veterano_2":
+            add_progress(player, "end", 1, 1, "veterano_3", 1500)
+
+on advancement complete:
+    addGlobalXP(player, 500, "EXPLORE", "Conquista desbloqueada")
+    # Missão de Estrutura (Diário)
+    set {_adv} to "%event-advancement%"
+    if {_adv} contains "adventure/adventuring_time" or "village" or "stronghold":
+        if {struct_log::%player%::%{_adv}%} is not set:
+            set {_x} to floor(x-coord of player)
+            set {_z} to floor(z-coord of player)
+            add 1 to {struct_count::%player%}
+            set {struct_log::%player%::%{_adv}%} to "X: %{_x}% Z: %{_z}%"
+            addGlobalXP(player, 1000, "EXPLORE", "Descobriu Estrutura")
+            if {struct_count::%player%} is 3:
+                darRecompensa(player, "XP", "3000", "Fase 4: Desbravador")
+
+on fish:
+    if "%fish state%" is "CAUGHT_FISH":
+        addGlobalXP(player, 25, "FISH", "Pescou algo")
+
+on trade:
+    addGlobalXP(player, 40, "TRADE", "Negociou com aldeão")
+
+on inventory click:
+    if event-slot type is result slot:
+        if event-inventory is furnace inventory:
+            if {mission::%player%} is "iniciante_4":
+                add_progress(player, "cook", item amount of event-item, 10, "iniciante_5", 100)
+
+on place:
+    if event-block is torch and {mission::%player%} is "iniciante_5":
+        add_progress(player, "torch", 1, 10, "aventureiro_1", 150)
+    else if event-block is beacon:
+        addGlobalXP(player, {db.xp::craft_beacon}, "CRAFT", "Beacon Posicionado")
+        if {mission::%player%} is "lendario_4":
+            add_progress(player, "beacon", 1, 1, "lendario_5", 6000)
+
+on right click on villager:
+    if {mission::%player%} is "aventureiro_4":
+        add_progress(player, "villager", 1, 1, "aventureiro_5", 600)
+
+on teleport:
+    if world of player is "world_the_end":
+        if {mission::%player%} is "veterano_4":
+            wait 2 seconds
+            if distance between player and location(0, 60, 0, world "world_the_end") > 1000:
+                 add_progress(player, "endcity", 1, 1, "veterano_5", 2000)
+
+on pickup of elytra:
+    if {mission::%player%} is "veterano_5":
+        add_progress(player, "elytra", 1, 1, "lendario_1", 2500)

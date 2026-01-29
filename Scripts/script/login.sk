@@ -1,0 +1,33 @@
+on join:
+    # --- Inicialização de Variáveis (Segurança) ---
+    if {xp.global::%player%} is not set:
+        set {xp.global::%player%} to 0
+        set {level::%player%} to 1
+        set {xp.daily::%player%} to 0
+    
+    if {seconds_played::%player%} is not set:
+        set {seconds_played::%player%} to 0
+
+    # Delay técnico para o jogador carregar o terreno
+    wait 2 seconds
+    
+    # --- Coleta de Dados ---
+    set {_fase} to getFase(player)
+    set {_missao} to getMissaoAtual(player)
+    
+    # --- IMPACTO VISUAL (Title de 5 Segundos) ---
+    # Sintaxe: title "TITULO" with subtitle "SUBTITULO" to player for X seconds with fadeIn 1 second and fadeOut 2 seconds
+    send title "<#f1c40f><b>CRÔNICA: %player%</b>" with subtitle "<#bdc3c7>O mundo reagiu à sua ausência..." to player for 5 seconds with fadeIn 1 second and fadeOut 2 seconds
+    
+    # Som de imersão (Um som profundo de "despertar")
+    play sound "entity.wither.spawn" with volume 0.3 and pitch 0.8 to player
+    
+    # --- O RESUMO NO CHAT (Estilizado como o Perfil) ---
+    send "&8&m--&f ⚔ <#f1c40f><b> RESUMO DA JORNADA </b>&f ⚔ &8&m--" to player
+    send " <#e67e22>📊 <b>STATUS:</b> <#bdc3c7>Nível <#f1c40f>%{level::%player%}% <#7f8c8d>| <#bdc3c7>Fase: %{_fase}%" to player
+    send " <#55efc4>🎯 <b>OBJETIVO:</b> <#ecf0f1>%{_missao}%" to player
+    send " <#7f8c8d>Digite <#fab1a0>/ajuda <#7f8c8d>para ver os comandos disponiveis." to player
+    send "&8&m---------------------------------------" to player
+
+on quit:
+    set {last_seen::%player%} to now

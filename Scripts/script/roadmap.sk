@@ -1,0 +1,72 @@
+# ======================================================
+# ROADMAP: O Guia de Fases e Eras do Jogo (v5.0)
+# Integração: Lê variáveis geradas no eventos.sk
+# ======================================================
+
+# --- Verifica status visual para o Menu ---
+function getStatusFase(p: player, f: number) :: text:
+    if {_f} is 1:
+        if {m.wood::%{_p}%} >= 16:
+            return "<#2ecc71>✔ CONCLUÍDO"
+    if {_f} is 3:
+        if {m.iron::%{_p}%} >= 32:
+            return "<#2ecc71>✔ CONCLUÍDO"
+    if {_f} is 5:
+        if {kills.blaze::%{_p}%} >= 1:
+            return "<#2ecc71>✔ CONCLUÍDO"
+    if {_f} is 7:
+        if {kills.bosses::%{_p}%} >= 1:
+            return "<#2ecc71>✔ CONCLUÍDO"
+            
+    return "<#e74c3c>EM ANDAMENTO"
+
+# --- COMANDO PRINCIPAL ---
+command /roadmap:
+    aliases: /fases, /progresso
+    trigger:
+        set {_gui} to a new chest inventory with 3 rows named "<#f1c40f><b>ROADMAP DE PROGRESSÃO</b>"
+        
+        # DECORAÇÃO
+        set slot 0,1,2,3,4,5,6,7,8,18,19,20,21,22,23,24,25,26 of {_gui} to gray stained glass pane named " "
+        
+        # FASE 1: O INÍCIO (Madeira)
+        set {_st} to getStatusFase(player, 1)
+        set slot 10 of {_gui} to oak log named "<#55efc4><b>FASE 1: SOBREVIVÊNCIA</b>" with lore "", " <#bdc3c7>Status: %{_st}%", "", " <#f1c40f>Objetivo Principal:", " <#bdc3c7>• Coletar 16 Troncos de Madeira", "", " <#7f8c8d>A base de tudo. Construa seu", " <#7f8c8d>primeiro abrigo e ferramentas."
+        
+        # FASE 3: A ERA DO FERRO (Mineração)
+        set {_st} to getStatusFase(player, 3)
+        set slot 12 of {_gui} to iron ingot named "<#74b9ff><b>FASE 3: A ERA DO AÇO</b>" with lore "", " <#bdc3c7>Status: %{_st}%", "", " <#f1c40f>Objetivo Principal:", " <#bdc3c7>• Minerar 32 Ferros", "", " <#7f8c8d>O início da industrialização.", " <#7f8c8d>Prepare-se para combates reais."
+        
+        # FASE 5: O SUBMUNDO (Nether)
+        set {_st} to getStatusFase(player, 5)
+        set slot 14 of {_gui} to blaze powder named "<#e67e22><b>FASE 5: O SUBMUNDO</b>" with lore "", " <#bdc3c7>Status: %{_st}%", "", " <#f1c40f>Objetivo Principal:", " <#bdc3c7>• Derrotar 1 Blaze", "", " <#7f8c8d>A busca por alquimia e", " <#7f8c8d>poderes mágicos no Nether."
+        
+        # FASE 7: O FIM (End)
+        set {_st} to getStatusFase(player, 7)
+        set slot 16 of {_gui} to dragon head named "<#c0392b><b>FASE 7: O FIM</b>" with lore "", " <#bdc3c7>Status: %{_st}%", "", " <#f1c40f>Objetivo Principal:", " <#bdc3c7>• Matar o Ender Dragon (ou Boss)", "", " <#7f8c8d>A prova final de um herói.", " <#7f8c8d>Torne-se uma lenda."
+
+        open {_gui} to player
+
+# --- FUNÇÕES PÚBLICAS (Usadas pelo Perfil ou Chat) ---
+
+function getMissaoAtual(p: player) :: text:
+    # Retorna qual é o foco principal do jogador no momento
+    if {m.wood::%{_p}%} ? 0 < 16:
+        return "Fase 1: Coletar Madeira (Survival)"
+    else if {m.iron::%{_p}%} ? 0 < 32:
+        return "Fase 3: Minerar Ferro (Equipamento)"
+    else if {kills.blaze::%{_p}%} ? 0 < 1:
+        return "Fase 5: Caçar Blaze (Nether)"
+    else if {kills.bosses::%{_p}%} ? 0 < 1:
+        return "Fase 7: Matar Boss (Endgame)"
+    else:
+        return "Fase 9: Exploração Livre (Lendário)"
+
+function getFase(p: player) :: text:
+    # Retorna a "TAG" da Era do jogador
+    if {kills.bosses::%{_p}%} ? 0 >= 1:
+        return "<#c0392b>🔴 ENDGAME"
+    else if {m.iron::%{_p}%} ? 0 >= 32:
+        return "<#74b9ff>⚙ MID GAME"
+    else:
+        return "<#55efc4>🌱 EARLY GAME"
