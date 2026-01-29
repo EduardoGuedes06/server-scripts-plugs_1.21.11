@@ -29,31 +29,40 @@ function addGlobalXP(p: player, amount: number, type: text, msg: text = ""):
     # Categorização para o Perfil
     if {_type} is "COMBAT":
         add {_amount} to {xp.cat.combat::%{_p}%}
-        set {_s} to "entity.experience_orb.pickup"
     else if {_type} is "MINING":
         add {_amount} to {xp.cat.mining::%{_p}%}
-        set {_s} to "block.note_block.bit"
     else if {_type} is "EXPLORE":
         add {_amount} to {xp.cat.explore::%{_p}%}
-        set {_s} to "entity.player.levelup"
     else if {_type} is "CRAFT":
         add {_amount} to {xp.cat.craft::%{_p}%}
-        set {_s} to "block.anvil.use"
     else if {_type} is "WOOD":
         add {_amount} to {xp.cat.wood::%{_p}%}
-        set {_s} to "block.wood.break"
     else if {_type} is "MISSION":
-        set {_s} to "ui.toast.challenge_complete"
+        # Missão mantém o som de desafio pois é especial
+        play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
 
-    play sound "%{_s}%" with pitch 1.2 to {_p}
+    # --- NOVO SOM PADRÃO ---
+    # Se não for missão, toca o PLING (Satisfatório)
+    if {_type} is not "MISSION":
+        play sound "block.note_block.pling" with volume 0.5 and pitch 2 to {_p}
     
-    # Feedback e Histórico
-    set {_final_msg} to {_msg} is "" ? "XP Ganho: %{_type}%" : {_msg}
+    # --- CORREÇÃO DO <NONE> ---
+    # Verifica manualmente se a mensagem existe. Se não, escreve "XP Ganho".
+    if {_msg} is not set:
+        set {_final_msg} to "XP Ganho"
+    else if {_msg} is "":
+        set {_final_msg} to "XP Ganho"
+    else:
+        set {_final_msg} to {_msg}
+
+    # Feedback Visual
     send action bar "<#2ecc71>+%{_amount}% XP <#7f8c8d>| <#f1c40f>%{_final_msg}%" to {_p}
     
+    # Histórico
     add "<#7f8c8d>[%now%] <#f1c40f>%{_final_msg}% <#2ecc71>(+%{_amount}% XP)" to {history::%{_p}%::*}
     if size of {history::%{_p}%::*} > 30:
         remove first element of {history::%{_p}%::*}
+    
     checkLevelUp({_p})
 
 # --- Aplicação Dinâmica de Atributos (Lendo DB Global) ---

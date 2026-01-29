@@ -27,15 +27,29 @@ on death:
     else if attacker is a player:
         add 1 to {stats.kills.total::%attacker%}
         
-        # [NOVO] RASTREAMENTO DETALHADO (Para o Bestiário do Perfil funcionar)
-        add 1 to {stats.mob::%attacker%::%victim%}
+        # 1. Pega o ID técnico para buscar na Database (ex: zombie_villager)
+        set {_mob_id} to "%victim%"
+        set {_mob_id} to {_mob_id} in lower case
+        replace all " " with "_" in {_mob_id}
+        
+        # 2. Rastreamento (Glossário usa o ID técnico para agrupar)
+        add 1 to {stats.mob::%attacker%::%{_mob_id}%}
 
-        # SENSOR UNIVERSAL (Lê DB)
-        if {db.xp::%victim%} is set:
-            set {_xp} to {db.xp::%victim%}
-            addGlobalXP(attacker, {_xp}, "COMBAT", "Matou %victim%")
+        # 3. BUSCA O NOME BONITO (AQUI É A MÁGICA)
+        if {db.name::%{_mob_id}%} is set:
+            set {_nome_display} to {db.name::%{_mob_id}%}
         else:
-            addGlobalXP(attacker, 1, "COMBAT", "Matou %victim%")
+            # Se esqueceu de colocar na lista, usa o nome do jogo mesmo
+            set {_nome_display} to "%victim%"
+
+        # 4. Entrega o XP e a Mensagem Traduzida
+        if {db.xp::%{_mob_id}%} is set:
+            set {_xp} to {db.xp::%{_mob_id}%}
+            # Agora usa {_nome_display} em vez de {_mob_id} na mensagem
+            addGlobalXP(attacker, {_xp}, "COMBAT", "Matou %{_nome_display}%")
+        else:
+            # Fallback para mobs desconhecidos
+            addGlobalXP(attacker, 1, "COMBAT", "Matou %{_nome_display}%")
 
         # CLASSIFICAÇÃO E MISSÕES
         if victim is ender dragon or wither or warden or elder guardian:

@@ -34,6 +34,55 @@ options:
     xp_ender_dragon: 5000
     xp_wither: 5000
 
+    # --- NOVOS MOBS (Hostis/Neutros) ---
+    xp_zombie_villager: 18
+    xp_zombified_piglin: 22
+    xp_piglin: 20
+    xp_hoglin: 35
+    xp_zoglin: 40
+    xp_magma_cube: 12
+    xp_silverfish: 5
+    xp_endermite: 5
+    xp_vex: 10
+    xp_illusioner: 50
+    xp_breeze: 45
+    
+    # --- NOVOS MOBS (Passivos/Úteis) ---
+    xp_villager: 10
+    xp_wandering_trader: 15
+    xp_iron_golem: 100
+    xp_snow_golem: 10
+    xp_allay: 5
+    xp_bat: 1
+    xp_bee: 5
+    xp_camel: 15
+    xp_cat: 5
+    xp_frog: 5
+    xp_goat: 8
+    xp_horse: 10
+    xp_donkey: 10
+    xp_mule: 10
+    xp_llama: 12
+    xp_trader_llama: 15
+    xp_mooshroom: 8
+    xp_ocelot: 8
+    xp_panda: 15
+    xp_parrot: 5
+    xp_rabbit: 3
+    xp_sniffer: 20
+    xp_squid: 5
+    xp_glow_squid: 8
+    xp_strider: 10
+    xp_tadpole: 1
+    xp_turtle: 15
+    xp_wolf: 10
+    xp_fox: 8
+    xp_polar_bear: 35
+    xp_dolphin: 10
+    xp_axolotl: 5
+    xp_skeleton_horse: 25
+    xp_zombie_horse: 25
+
     # --- TABELA DE XP: MINERAÇÃO (Blocos) ---
     xp_coal_ore: 5
     xp_copper_ore: 8
@@ -166,6 +215,132 @@ on load:
     set {db.xp::warden} to {@xp_warden}
     set {db.xp::ender_dragon} to {@xp_ender_dragon}
     set {db.xp::wither} to {@xp_wither}
+
+    # --- CARREGAMENTO DE XP (Novos) ---
+    set {db.xp::zombie_villager} to {@xp_zombie_villager}
+    set {db.xp::zombified_piglin} to {@xp_zombified_piglin}
+    set {db.xp::piglin} to {@xp_piglin}
+    set {db.xp::hoglin} to {@xp_hoglin}
+    set {db.xp::zoglin} to {@xp_zoglin}
+    set {db.xp::magma_cube} to {@xp_magma_cube}
+    set {db.xp::silverfish} to {@xp_silverfish}
+    set {db.xp::endermite} to {@xp_endermite}
+    set {db.xp::vex} to {@xp_vex}
+    set {db.xp::illusioner} to {@xp_illusioner}
+    set {db.xp::breeze} to {@xp_breeze}
+    set {db.xp::villager} to {@xp_villager}
+    set {db.xp::wandering_trader} to {@xp_wandering_trader}
+    set {db.xp::iron_golem} to {@xp_iron_golem}
+    set {db.xp::snow_golem} to {@xp_snow_golem}
+    set {db.xp::allay} to {@xp_allay}
+    set {db.xp::bat} to {@xp_bat}
+    set {db.xp::bee} to {@xp_bee}
+    set {db.xp::camel} to {@xp_camel}
+    set {db.xp::cat} to {@xp_cat}
+    set {db.xp::frog} to {@xp_frog}
+    set {db.xp::goat} to {@xp_goat}
+    set {db.xp::horse} to {@xp_horse}
+    set {db.xp::donkey} to {@xp_donkey}
+    set {db.xp::mule} to {@xp_mule}
+    set {db.xp::llama} to {@xp_llama}
+    set {db.xp::trader_llama} to {@xp_trader_llama}
+    set {db.xp::mooshroom} to {@xp_mooshroom}
+    set {db.xp::ocelot} to {@xp_ocelot}
+    set {db.xp::panda} to {@xp_panda}
+    set {db.xp::parrot} to {@xp_parrot}
+    set {db.xp::rabbit} to {@xp_rabbit}
+    set {db.xp::sniffer} to {@xp_sniffer}
+    set {db.xp::squid} to {@xp_squid}
+    set {db.xp::glow_squid} to {@xp_glow_squid}
+    set {db.xp::strider} to {@xp_strider}
+    set {db.xp::tadpole} to {@xp_tadpole}
+    set {db.xp::turtle} to {@xp_turtle}
+    set {db.xp::wolf} to {@xp_wolf}
+    set {db.xp::fox} to {@xp_fox}
+    set {db.xp::polar_bear} to {@xp_polar_bear}
+    set {db.xp::dolphin} to {@xp_dolphin}
+    set {db.xp::axolotl} to {@xp_axolotl}
+    set {db.xp::skeleton_horse} to {@xp_skeleton_horse}
+    set {db.xp::zombie_horse} to {@xp_zombie_horse}
+
+    # ======================================================
+    # 1.1 BIBLIOTECA DE NOMES (Tradução para o Chat)
+    # ======================================================
+    set {db.name::chicken} to "Galinha"
+    set {db.name::cow} to "Vaca"
+    set {db.name::pig} to "Porco"
+    set {db.name::sheep} to "Ovelha"
+    set {db.name::zombie} to "Zumbi"
+    set {db.name::skeleton} to "Esqueleto"
+    set {db.name::spider} to "Aranha"
+    set {db.name::creeper} to "Creeper"
+    set {db.name::drowned} to "Afogado"
+    set {db.name::slime} to "Slime"
+    set {db.name::husk} to "Zumbi do Deserto"
+    set {db.name::stray} to "Esqueleto do Gelo"
+    set {db.name::cave_spider} to "Aranha da Caverna"
+    set {db.name::pillager} to "Saqueador"
+    set {db.name::vindicator} to "Vingador"
+    set {db.name::phantom} to "Phantom"
+    set {db.name::guardian} to "Guardião"
+    set {db.name::enderman} to "Enderman"
+    set {db.name::witch} to "Bruxa"
+    set {db.name::blaze} to "Blaze"
+    set {db.name::ghast} to "Ghast"
+    set {db.name::piglin_brute} to "Piglin Bruto"
+    set {db.name::evoker} to "Invocador"
+    set {db.name::shulker} to "Shulker"
+    set {db.name::elder_guardian} to "Guardião Mestre"
+    set {db.name::ravager} to "Devastador"
+    set {db.name::warden} to "Warden"
+    set {db.name::ender_dragon} to "Dragão do Fim"
+    set {db.name::wither} to "Wither Boss"
+
+    set {db.name::zombie_villager} to "Zumbi Aldeão"
+    set {db.name::zombified_piglin} to "Piglin Zumbi"
+    set {db.name::piglin} to "Piglin"
+    set {db.name::hoglin} to "Hoglin"
+    set {db.name::zoglin} to "Zoglin"
+    set {db.name::magma_cube} to "Cubo de Magma"
+    set {db.name::silverfish} to "Silverfish"
+    set {db.name::endermite} to "Endermite"
+    set {db.name::vex} to "Vex"
+    set {db.name::illusioner} to "Ilusionista"
+    set {db.name::breeze} to "Breeze"
+    set {db.name::villager} to "Aldeão"
+    set {db.name::wandering_trader} to "Vendedor Ambulante"
+    set {db.name::iron_golem} to "Golem de Ferro"
+    set {db.name::snow_golem} to "Golem de Neve"
+    set {db.name::allay} to "Allay"
+    set {db.name::bat} to "Morcego"
+    set {db.name::bee} to "Abelha"
+    set {db.name::camel} to "Camelo"
+    set {db.name::cat} to "Gato"
+    set {db.name::frog} to "Sapo"
+    set {db.name::goat} to "Cabra"
+    set {db.name::horse} to "Cavalo"
+    set {db.name::donkey} to "Burro"
+    set {db.name::mule} to "Mula"
+    set {db.name::llama} to "Lhama"
+    set {db.name::trader_llama} to "Lhama do Vendedor"
+    set {db.name::mooshroom} to "Coguvaca"
+    set {db.name::ocelot} to "Jaguatirica"
+    set {db.name::panda} to "Panda"
+    set {db.name::parrot} to "Papagaio"
+    set {db.name::rabbit} to "Coelho"
+    set {db.name::sniffer} to "Farejador"
+    set {db.name::squid} to "Lula"
+    set {db.name::glow_squid} to "Lula Brilhante"
+    set {db.name::strider} to "Lavagante"
+    set {db.name::tadpole} to "Girino"
+    set {db.name::turtle} to "Tartaruga"
+    set {db.name::wolf} to "Lobo"
+    set {db.name::fox} to "Raposa"
+    set {db.name::polar_bear} to "Urso Polar"
+    set {db.name::dolphin} to "Golfinho"
+    set {db.name::axolotl} to "Axolote"
+    set {db.name::skeleton_horse} to "Cavalo Esqueleto"
+    set {db.name::zombie_horse} to "Cavalo Zumbi"
 
     # 2. MINÉRIOS
     set {db.xp::coal_ore} to {@xp_coal_ore}
