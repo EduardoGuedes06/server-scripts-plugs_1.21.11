@@ -46,5 +46,3 @@ function darRecompensa(p: player, tipo: text, valor: text, motivo: text):
 
     # --- EFEITOS ESPECIAIS (A Cereja do Bolo) ---
     play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
-    # Efeito visual de "Explosão de Itens" ou Totem
-    show 50 "totem_of_undying" particles at {_p}'s location offset by 0.5, 1, 0.5

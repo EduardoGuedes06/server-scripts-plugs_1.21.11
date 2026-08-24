@@ -1,38 +1,35 @@
 command /ajuda:
     aliases: /help, /h
     trigger:
-        # --- CRIAÇÃO DO MENU VISUAL ---
-        set {_gui} to a new chest inventory with 3 rows named "<#f1c40f><b>CENTRAL DE COMANDO</b>"
-        
-        # --- DECORAÇÃO ---
-        set {_b::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+        set {_gui} to a new chest inventory with 5 rows named "<#f1c40f><b>CENTRAL DE COMANDO</b>"
+        set {_b::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44
         loop {_b::*}:
             set slot loop-value of {_gui} to gray stained glass pane named " "
 
-        # --- ÍCONES DE COMANDO ---
-        set slot 10 of {_gui} to player's skull named "<#f1c40f><b>MEU PERFIL</b>" with lore "", " <#bdc3c7>Veja seu Nível, Título, XP", " <#bdc3c7>e estatísticas de combate.", "", " <#f1c40f>➜ Clique para acessar /perfil", ""
-        
-        set slot 12 of {_gui} to compass named "<#55efc4><b>DIÁRIO DE VIAGEM</b>" with lore "", " <#bdc3c7>Lista de vilas, templos e", " <#bdc3c7>estruturas descobertas.", "", " <#f1c40f>➜ Clique para acessar /estruturas", ""
-        
-        set slot 14 of {_gui} to gold ingot named "<#e67e22><b>RANKING DE XP</b>" with lore "", " <#bdc3c7>Veja quem são os 5 maiores", " <#bdc3c7>caçadores de XP do dia.", "", " <#f1c40f>➜ Clique para acessar /ranking", ""
+        set slot 10 of {_gui} to player's skull named "<#f1c40f><b>MEU PERFIL</b>" with lore "", " <#bdc3c7>Nível, título, XP por categoria,", " <#bdc3c7>bestiário, mineração e crônicas.", "", " <#f1c40f>➜ /perfil", ""
+        set slot 11 of {_gui} to oak sapling named "<#55efc4><b>ROADMAP</b>" with lore "", " <#bdc3c7>Fases de sobrevivência, ferro,", " <#bdc3c7>Nether e End — com estado ✔.", "", " <#f1c40f>➜ /roadmap", ""
+        set slot 12 of {_gui} to compass named "<#55efc4><b>DIÁRIO DE VIAGEM</b>" with lore "", " <#bdc3c7>Estruturas que marcou ou descobriu;", " <#bdc3c7>mapa global da comunidade.", "", " <#f1c40f>➜ /estruturas", "", " <#7f8c8d>/estruturas marcar Nome — no local", ""
+        set slot 13 of {_gui} to map named "<#e67e22><b>RANKINGS</b>" with lore "", " <#bdc3c7>Top diário + top global de XP.", "", " <#f1c40f>➜ /ranking", ""
+        set slot 14 of {_gui} to experience bottle named "<#2ecc71><b>REGISTO & XP</b>" with lore "", " <#bdc3c7>O servidor guarda o teu XP total", " <#bdc3c7>e o ranking diário (reseta ~24h).", ""
 
-        # --- SLOT CENTRAL: O PRÓXIMO PASSO (ROADMAP) ---
         set {_missao} to getMissaoAtual(player)
-        set slot 13 of {_gui} to book named "<#fab1a0><b>OBJETIVO ATUAL</b>" with lore "", " <#bdc3c7>Seu próximo passo é:", " <#ecf0f1>%{_missao}%", "", " <#7f8c8d>Siga o Roadmap para evoluir!", ""
+        set slot 22 of {_gui} to book named "<#fab1a0><b>OBJECTIVO (ROADMAP RÁPIDO)</b>" with lore "", " <#bdc3c7>Próximo passo sugerido:", " <#ecf0f1>%{_missao}%", "", " <#7f8c8d>Missões detalhadas: chat / missões", ""
 
-        set slot 16 of {_gui} to netherite sword named "<#e74c3c><b>SISTEMA RPG</b>" with lore "", " <#bdc3c7>Suba de nível para ganhar", " <#bdc3c7>novos Títulos e Corações.", "", " <#f1c40f>➜ Use /metas para ver prêmios", ""
+        set slot 29 of {_gui} to netherite sword named "<#e74c3c><b>ÁRVORE DE TÍTULOS</b>" with lore "", " <#bdc3c7>Requisitos de nível e bónus de HP.", "", " <#f1c40f>➜ /metas", ""
+        set slot 31 of {_gui} to chest named "<#a29bfe><b>RECOMPENSAS DE FASE</b>" with lore "", " <#bdc3c7>Kits e marcos especiais (explorador,", " <#bdc3c7>ferreiro, netherite…).", "", " <#7f8c8d>Desbloqueiam ao progredir.", ""
 
         open {_gui} to player
 
-# --- LÓGICA DE DIRECIONAMENTO ---
 on inventory click:
     if name of event-inventory contains "CENTRAL DE COMANDO":
         cancel event
         if index of event-slot is 10:
             execute player command "/perfil"
+        else if index of event-slot is 11:
+            execute player command "/roadmap"
         else if index of event-slot is 12:
             execute player command "/estruturas"
-        else if index of event-slot is 14:
+        else if index of event-slot is 13:
             execute player command "/ranking"
-        else if index of event-slot is 16:
+        else if index of event-slot is 29:
             execute player command "/metas"

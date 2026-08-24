@@ -3,36 +3,31 @@
 # ======================================================
 
 on craft:
-    set {_item} to event-item
+    set {_item} to "%event-item%"
     
     # 🔴 MUITO RAROS / ENDGAME
-    if {_item} is netherite ingot or netherite chestplate or netherite pickaxe or beacon or respawn anchor:
+    if {_item} contains "netherite ingot" or "netherite chestplate" or "netherite pickaxe" or "beacon" or "respawn anchor":
         add 1 to {craft.epic::%player%}
-        addGlobalXP(player, 2500, "CRAFT", "Engenharia: Criou %{_item}%")
-        broadcast " <#a29bfe>🛠 <#f1c40f>%player% <#bdc3c7>alcançou o ápice da engenharia: <#a29bfe>%{_item}%!"
+        addGlobalXP(player, 2500, "CRAFT", "Engenharia Lendária")
+        broadcast " <#a29bfe>🛠 <#f1c40f>%player% <#bdc3c7>alcançou o ápice da engenharia!"
 
     # 🟠 RAROS
-    else if {_item} is diamond chestplate or diamond pickaxe or ender chest or enchantment table or golden apple:
+    if {_item} contains "diamond chestplate" or "diamond pickaxe" or "ender chest" or "enchanting table" or "golden apple":
         add 1 to {craft.rare::%player%}
-        addGlobalXP(player, 500, "CRAFT", "Engenharia: Criou %{_item}%")
+        addGlobalXP(player, 500, "CRAFT", "Engenharia Rara")
 
     # 🟡 INCOMUNS
-    else if {_item} is iron chestplate or anvil or hopper or observer or piston:
+    if {_item} contains "iron chestplate" or "anvil" or "hopper" or "observer" or "piston":
         addGlobalXP(player, 50, "CRAFT")
 
     # 🟢 COMUNS
-    else if {_item} is crafting table or furnace or chest or stone pickaxe:
+    if {_item} contains "crafting table" or "furnace" or "chest" or "stone pickaxe":
         addGlobalXP(player, 5, "CRAFT")
 
 on enchant:
-    # --- SISTEMA DE ENCANTAMENTO ---
-    # Ganha XP baseado no nível do encantamento aplicado
-    set {_level} to enchantment level
-    set {_xp_enchant} to ({_level} * 100)
-    
+    # --- SISTEMA DE ENCANTAMENTO (categoria ENCHANT no core) ---
     add 1 to {enchant.total::%player%}
-    addGlobalXP(player, {_xp_enchant}, "ENCHANT", "Encantou item (Nível %{_level}%)")
+    addGlobalXP(player, 300, "ENCHANT", "Encantou item")
     
     # Feedback visual de magia
-    show 15 "witch_magic" particles at player's location
-    play sound "item.enchant.loreline" with pitch 1.2 to player
+    play sound "block.enchantment_table.use" with pitch 1.2 to player

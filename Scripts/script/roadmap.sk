@@ -12,10 +12,10 @@ function getStatusFase(p: player, f: number) :: text:
         if {m.iron::%{_p}%} >= 32:
             return "<#2ecc71>✔ CONCLUÍDO"
     if {_f} is 5:
-        if {kills.blaze::%{_p}%} >= 1:
+        if {stats.kills.blaze::%{_p}%} ? 0 >= 1:
             return "<#2ecc71>✔ CONCLUÍDO"
     if {_f} is 7:
-        if {kills.bosses::%{_p}%} >= 1:
+        if {stats.kills.bosses::%{_p}%} ? 0 >= 1:
             return "<#2ecc71>✔ CONCLUÍDO"
             
     return "<#e74c3c>EM ANDAMENTO"

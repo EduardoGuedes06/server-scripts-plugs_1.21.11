@@ -1,0 +1,189 @@
+# ======================================================
+# DIÁRIO + RANKING: Estruturas descobertas e placares (v1)
+# Comandos: /estruturas, /estruturas marcar <nome>, /ranking
+# ======================================================
+
+options:
+    struct_spacing: 64
+    struct_max_global: 500
+
+function topDailyPlayers(amount: number):
+    delete {_out::*}
+    set {_keys::*} to indices of {xp.daily::*}
+    loop integers from 1 to {_amount}:
+        if size of {_keys::*} is 0:
+            stop loop
+        set {_best} to ""
+        set {_bestv} to -1
+        loop {_keys::*}:
+            set {_v} to {xp.daily::%loop-value%} ? 0
+            if {_v} > {_bestv}:
+                set {_bestv} to {_v}
+                set {_best} to loop-value
+        if {_best} is not "":
+            add {_best} to {_out::*}
+            remove {_best} from {_keys::*}
+    return {_out::*}
+
+function topGlobalPlayers(amount: number):
+    delete {_out::*}
+    set {_keys::*} to indices of {xp.global::*}
+    loop integers from 1 to {_amount}:
+        if size of {_keys::*} is 0:
+            stop loop
+        set {_best} to ""
+        set {_bestv} to -1
+        loop {_keys::*}:
+            set {_v} to {xp.global::%loop-value%} ? 0
+            if {_v} > {_bestv}:
+                set {_bestv} to {_v}
+                set {_best} to loop-value
+        if {_best} is not "":
+            add {_best} to {_out::*}
+            remove {_best} from {_keys::*}
+    return {_out::*}
+
+function registerStructure(p: player, label: text):
+    set {_w} to "%world of {_p}%"
+    set {_x} to floor(x coordinate of {_p})
+    set {_y} to floor(y coordinate of {_p})
+    set {_z} to floor(z coordinate of {_p})
+    set {_name} to "%{_p}%"
+    loop {struct.p::%{_p}%::*}:
+        set {_parts::*} to loop-value split at "|"
+        if size of {_parts::*} >= 5:
+            if {_parts::2} is {_w}:
+                set {_ox} to {_parts::3} parsed as number
+                set {_oz} to {_parts::5} parsed as number
+                set {_dx} to {_x} - {_ox}
+                set {_dz} to {_z} - {_oz}
+                if sqrt({_dx} * {_dx} + {_dz} * {_dz}) < {@struct_spacing}:
+                    if {_parts::1} is {_label}:
+                        send " <#e67e22>📍 <#bdc3c7>Você já registrou <#f1c40f>%{_label}% <#bdc3c7>perto deste local." to {_p}
+                        return
+    set {_entry} to "%{_label}%|%{_w}%|%{_x}%|%{_y}%|%{_z}%|%{_name}%|%now%"
+    add {_entry} to {struct.p::%{_p}%::*}
+    set {struct_count::%{_p}%} to size of {struct.p::%{_p}%::*}
+    addGlobalXP({_p}, 150, "EXPLORE", "Descobriu: %{_label}%")
+    send " <#55efc4>📖 <#bdc3c7>Nova entrada no diário: <#f1c40f>%{_label}% <#7f8c8d>(%{_x}%, %{_y}%, %{_z}%)" to {_p}
+    set {_is_new_glob} to true
+    loop {struct.glob::*}:
+        set {_gp::*} to loop-value split at "|"
+        if size of {_gp::*} >= 5:
+            if {_gp::2} is {_w}:
+                set {_gx} to {_gp::3} parsed as number
+                set {_gz} to {_gp::5} parsed as number
+                set {_dx} to {_x} - {_gx}
+                set {_dz} to {_z} - {_gz}
+                if sqrt({_dx} * {_dx} + {_dz} * {_dz}) < {@struct_spacing}:
+                    set {_is_new_glob} to false
+                    exit loop
+    if {_is_new_glob} is true:
+        if size of {struct.glob::*} >= {@struct_max_global}:
+            delete {struct.glob::1}
+        add {_entry} to {struct.glob::*}
+        broadcast " <#55efc4>🌍 <#f1c40f>%{_p}% <#bdc3c7>mapeou pela primeira vez: <#f1c40f>%{_label}% <#7f8c8d>(%{_w}% %{_x}% %{_y}% %{_z}%)"
+
+command /estruturas marcar <text>:
+    aliases: /diario marcar, /structures mark
+    trigger:
+        registerStructure(player, arg 1)
+
+command /estruturas:
+    aliases: /diario, /structures
+    trigger:
+        openEstruturasGui(player, "pessoal")
+
+function openEstruturasGui(viewer: player, mode: text):
+    set {_gui} to a new chest inventory with 6 rows named "<#55efc4><b>DIÁRIO DE ESTRUTURAS</b>"
+    set {_border::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+    loop {_border::*}:
+        set slot loop-value of {_gui} to gray stained glass pane named " "
+    if {_mode} is "global":
+        set {_list::*} to {struct.glob::*}
+        set slot 4 of {_gui} to player head named "<#f1c40f><b>MINHAS DESCOBERTAS</b>" with lore "", " <#bdc3c7>Voltar ao seu diário pessoal.", ""
+    else:
+        set {_list::*} to {struct.p::%{_viewer}%::*}
+        set slot 4 of {_gui} to map named "<#e67e22><b>MAPA DA COMUNIDADE</b>" with lore "", " <#bdc3c7>Ver estruturas únicas descobertas", " <#bdc3c7>por qualquer jogador (1º registo).", ""
+    set {_slot} to 10
+    loop {_list::*}:
+        if {_slot} > 34:
+            stop loop
+        set {_parts::*} to loop-value split at "|"
+        if size of {_parts::*} >= 1:
+            set {_tit} to {_parts::1}
+        else:
+            set {_tit} to "Entrada"
+        if size of {_parts::*} >= 6:
+            set slot {_slot} of {_gui} to paper named "<#f1c40f>%{_tit}%" with lore "", " <#bdc3c7>Tipo: <#f1c40f>%{_parts::1}%", " <#bdc3c7>Mundo: <#7f8c8d>%{_parts::2}%", " <#bdc3c7>XYZ: <#2ecc71>%{_parts::3}% %{_parts::4}% %{_parts::5}%", " <#bdc3c7>Registado por: <#fab1a0>%{_parts::6}%", ""
+        else:
+            set slot {_slot} of {_gui} to paper named "<#f1c40f>%{_tit}%" with lore "", " <#c0392b>Entrada antiga ou inválida", ""
+        add 1 to {_slot}
+    if {_slot} is 10:
+        set slot 22 of {_gui} to barrier named "<#c0392b>Nenhuma entrada" with lore " <#7f8c8d>Use <#f1c40f>/estruturas marcar NomeDoLocal", " <#7f8c8d>no centro da estrutura.", " ", " <#55efc4>Dica: <#bdc3c7>clique num aldeão", " <#bdc3c7>para registar uma aldeia automaticamente."
+    set slot 40 of {_gui} to book named "<#fab1a0><b>COMO FUNCIONA</b>" with lore "", " <#bdc3c7>1. Vá até um templo, vila ou ruína.", " <#bdc3c7>2. Use <#f1c40f>/estruturas marcar Nome", " <#bdc3c7>3. Aparece aqui e no mapa global.", "", " <#7f8c8d>O 1º jogador num raio de 64m", " <#7f8c8d>conta para o mapa da comunidade."
+    set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar ao /ajuda" with lore " <#7f8c8d>Clique para abrir a central"
+    open {_gui} to {_viewer}
+
+command /ranking:
+    aliases: /top, /podio
+    trigger:
+        openRankingGui(player)
+
+function openRankingGui(p: player):
+    set {_gui} to a new chest inventory with 6 rows named "<#e67e22><b>RANKING DE HERÓIS</b>"
+    set {_border::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+    loop {_border::*}:
+        set slot loop-value of {_gui} to gray stained glass pane named " "
+    set slot 2 of {_gui} to emerald named "<#2ecc71><b>TOP XP DO DIA</b>" with lore "", " <#bdc3c7>Reinício automático a cada 24h.", ""
+    set slot 6 of {_gui} to gold block named "<#f1c40f><b>TOP XP GLOBAL</b>" with lore "", " <#bdc3c7>Todos os tempos (variável salva).", ""
+    set {_daily::*} to topDailyPlayers(10)
+    set {_global::*} to topGlobalPlayers(10)
+    set {_i} to 0
+    loop {_daily::*}:
+        add 1 to {_i}
+        if {_i} > 9:
+            stop loop
+        set {_xp} to {xp.daily::%loop-value%} ? 0
+        set {_slot} to 9 + {_i}
+        set slot {_slot} of {_gui} to lime stained glass pane named "<#2ecc71>#%{_i}% <#f1c40f>%loop-value%" with lore "", " <#bdc3c7>XP hoje: <#f1c40f>%{_xp}%", ""
+    if {_i} is 0:
+        set slot 13 of {_gui} to barrier named "<#7f8c8d>Sem dados hoje" with lore " <#bdc3c7>Ganhe XP para entrar no ranking diário!"
+    set {_j} to 0
+    loop {_global::*}:
+        add 1 to {_j}
+        if {_j} > 9:
+            stop loop
+        set {_xp} to {xp.global::%loop-value%} ? 0
+        set {_lv} to floor(sqrt({_xp} / 500)) + 1
+        set {_slot} to 27 + {_j}
+        set slot {_slot} of {_gui} to gold ingot named "<#f1c40f>#%{_j}% <#f1c40f>%loop-value%" with lore "", " <#bdc3c7>XP total: <#2ecc71>%{_xp}%", " <#bdc3c7>Nível: <#f1c40f>%{_lv}%", ""
+    if {_j} is 0:
+        set slot 31 of {_gui} to barrier named "<#7f8c8d>Sem jogadores" with lore " <#bdc3c7>Ainda ninguém ganhou XP."
+    set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar" with lore " <#7f8c8d>/ajuda"
+    open {_gui} to {_p}
+
+on inventory click:
+    if name of event-inventory contains "DIÁRIO DE ESTRUTURAS":
+        cancel event
+        if index of event-slot is 4:
+            if name of event-item contains "COMUNIDADE":
+                openEstruturasGui(player, "pessoal")
+            else if name of event-item contains "MINHAS":
+                openEstruturasGui(player, "global")
+        else if index of event-slot is 49:
+            close player's inventory
+            execute player command "/ajuda"
+    if name of event-inventory contains "RANKING DE HERÓIS":
+        cancel event
+        if index of event-slot is 49:
+            close player's inventory
+            execute player command "/ajuda"
+
+on right click on villager:
+    registerStructure(player, "Aldeia")
+
+every 1728000 ticks:
+    loop indices of {xp.daily::*}:
+        delete {xp.daily::%loop-value%}
+    broadcast " <#e67e22>📊 <#bdc3c7>Ranking diário de XP foi reiniciado!"

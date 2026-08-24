@@ -83,19 +83,47 @@ options:
     xp_skeleton_horse: 25
     xp_zombie_horse: 25
 
-    # --- TABELA DE XP: MINERAÇÃO (Blocos) ---
+    # ======================================================
+    # TABELA DE XP: MINERAÇÃO & COLHEITA (ATUALIZADO 1.21)
+    # ======================================================
+
+    # --- 1. MINÉRIOS (Normal & Deepslate) ---
     xp_coal_ore: 5
+    xp_deepslate_coal_ore: 5
     xp_copper_ore: 8
+    xp_deepslate_copper_ore: 8
     xp_iron_ore: 20
-    xp_lapis_ore: 25
-    xp_redstone_ore: 30
+    xp_deepslate_iron_ore: 20
     xp_gold_ore: 40
-    xp_nether_gold_ore: 45
-    xp_quartz_ore: 50
-    xp_diamond_ore: 150
+    xp_deepslate_gold_ore: 45
+    xp_nether_gold_ore: 35
+    xp_redstone_ore: 30
+    xp_deepslate_redstone_ore: 30
+    xp_lapis_ore: 25
+    xp_deepslate_lapis_ore: 25
     xp_emerald_ore: 200
+    xp_deepslate_emerald_ore: 220
+    xp_diamond_ore: 150
+    xp_deepslate_diamond_ore: 180
+    xp_quartz_ore: 50
     xp_ancient_debris: 500
-    xp_netherite_scrap: 500
+    
+    # --- 2. SUBPRODUTOS (Para refino/crafting futuro) ---
+    xp_raw_iron: 5
+    xp_raw_gold: 5
+    xp_raw_copper: 2
+    xp_iron_nugget: 1
+    xp_gold_nugget: 1
+    xp_netherite_scrap: 250
+
+    # --- 3. MADEIRAS (Logs/Troncos) ---
+    # Valor padrão: 3 XP por tronco
+    xp_log_tier_1: 3 
+
+    # --- 4. AGRICULTURA (Colheitas) ---
+    xp_crop_common: 5       # Trigo, Cenoura, Batata
+    xp_crop_rare: 10        # Melancia, Abóbora, Fungos
+    xp_crop_epic: 25        # Torchflower, Pitcher
 
     # -- 🏅 SISTEMA DE TÍTULOS / RANKS (5×5)
     # INICIANTE
@@ -182,6 +210,11 @@ options:
     rank_5_5_name: "Lendário V"
     rank_5_5_lvl: 120
     rank_5_5_hp: 35
+
+    # PÓS-ENDGAME (extensão de níveis)
+    rank_6_1_name: "Ascendente"
+    rank_6_1_lvl: 130
+    rank_6_1_hp: 37
 
 # --- MOTOR DE LEITURA COMPLETO (Carrega TUDO para o servidor) ---
 on load:
@@ -342,19 +375,121 @@ on load:
     set {db.name::skeleton_horse} to "Cavalo Esqueleto"
     set {db.name::zombie_horse} to "Cavalo Zumbi"
 
-    # 2. MINÉRIOS
+    # --- NOMES: MINÉRIOS ---
+    set {db.name::coal_ore} to "Minério de Carvão"
+    set {db.name::deepslate_coal_ore} to "Carvão Profundo"
+    set {db.name::copper_ore} to "Minério de Cobre"
+    set {db.name::deepslate_copper_ore} to "Cobre Profundo"
+    set {db.name::iron_ore} to "Minério de Ferro"
+    set {db.name::deepslate_iron_ore} to "Ferro Profundo"
+    set {db.name::gold_ore} to "Minério de Ouro"
+    set {db.name::deepslate_gold_ore} to "Ouro Profundo"
+    set {db.name::nether_gold_ore} to "Ouro do Nether"
+    set {db.name::redstone_ore} to "Minério de Redstone"
+    set {db.name::deepslate_redstone_ore} to "Redstone Profunda"
+    set {db.name::lapis_ore} to "Minério de Lápis"
+    set {db.name::deepslate_lapis_ore} to "Lápis Profundo"
+    set {db.name::emerald_ore} to "Minério de Esmeralda"
+    set {db.name::deepslate_emerald_ore} to "Esmeralda Profunda"
+    set {db.name::diamond_ore} to "Minério de Diamante"
+    set {db.name::deepslate_diamond_ore} to "Diamante Profundo"
+    set {db.name::nether_quartz_ore} to "Quartzo"
+    set {db.name::ancient_debris} to "Detritos Ancestrais"
+    
+    # --- NOMES: MADEIRAS ---
+    set {db.name::oak_log} to "Tronco de Carvalho"
+    set {db.name::spruce_log} to "Tronco de Pinheiro"
+    set {db.name::birch_log} to "Tronco de Bétula"
+    set {db.name::jungle_log} to "Tronco da Selva"
+    set {db.name::acacia_log} to "Tronco de Acácia"
+    set {db.name::dark_oak_log} to "Carvalho Escuro"
+    set {db.name::mangrove_log} to "Tronco de Mangue"
+    set {db.name::cherry_log} to "Tronco de Cerejeira"
+    set {db.name::pale_oak_log} to "Carvalho Pálido"
+    set {db.name::crimson_stem} to "Caule Carmesim"
+    set {db.name::warped_stem} to "Caule Distorcido"
+
+    # --- NOMES: COLHEITA ---
+    set {db.name::wheat} to "Trigo"
+    set {db.name::beetroots} to "Beterraba"
+    set {db.name::carrots} to "Cenoura"
+    set {db.name::potatoes} to "Batata"
+    set {db.name::melon} to "Melancia"
+    set {db.name::pumpkin} to "Abóbora"
+    set {db.name::sugar_cane} to "Cana de Açúcar"
+    set {db.name::nether_wart} to "Fungo do Nether"
+    set {db.name::bamboo} to "Bambu"
+    set {db.name::cocoa} to "Cacau"
+    set {db.name::sweet_berry_bush} to "Frutas Doces"
+    set {db.name::cactus} to "Cacto"
+    set {db.name::brown_mushroom} to "Cogumelo Marrom"
+    set {db.name::red_mushroom} to "Cogumelo Vermelho"
+    set {db.name::crimson_fungus} to "Fungo Carmesim"
+    set {db.name::warped_fungus} to "Fungo Distorcido"
+    set {db.name::torchflower} to "Flor-Tocha"
+    set {db.name::pitcher_plant} to "Planta Jarro"
+    # ======================================================
+    # 2. CARREGAMENTO DE MINÉRIOS E RECURSOS
+    # ======================================================
+
+    # --- Minérios Clássicos ---
     set {db.xp::coal_ore} to {@xp_coal_ore}
+    set {db.xp::deepslate_coal_ore} to {@xp_deepslate_coal_ore}
     set {db.xp::copper_ore} to {@xp_copper_ore}
+    set {db.xp::deepslate_copper_ore} to {@xp_deepslate_copper_ore}
     set {db.xp::iron_ore} to {@xp_iron_ore}
-    set {db.xp::lapis_ore} to {@xp_lapis_ore}
-    set {db.xp::redstone_ore} to {@xp_redstone_ore}
+    set {db.xp::deepslate_iron_ore} to {@xp_deepslate_iron_ore}
     set {db.xp::gold_ore} to {@xp_gold_ore}
+    set {db.xp::deepslate_gold_ore} to {@xp_deepslate_gold_ore}
     set {db.xp::nether_gold_ore} to {@xp_nether_gold_ore}
-    set {db.xp::quartz_ore} to {@xp_quartz_ore}
-    set {db.xp::diamond_ore} to {@xp_diamond_ore}
+    set {db.xp::redstone_ore} to {@xp_redstone_ore}
+    set {db.xp::deepslate_redstone_ore} to {@xp_deepslate_redstone_ore}
+    set {db.xp::lapis_ore} to {@xp_lapis_ore}
+    set {db.xp::deepslate_lapis_ore} to {@xp_deepslate_lapis_ore}
     set {db.xp::emerald_ore} to {@xp_emerald_ore}
+    set {db.xp::deepslate_emerald_ore} to {@xp_deepslate_emerald_ore}
+    set {db.xp::diamond_ore} to {@xp_diamond_ore}
+    set {db.xp::deepslate_diamond_ore} to {@xp_deepslate_diamond_ore}
+    set {db.xp::nether_quartz_ore} to {@xp_quartz_ore}
     set {db.xp::ancient_debris} to {@xp_ancient_debris}
+    
+    # --- Subprodutos ---
     set {db.xp::netherite_scrap} to {@xp_netherite_scrap}
+    set {db.xp::iron_nugget} to {@xp_iron_nugget}
+    set {db.xp::gold_nugget} to {@xp_gold_nugget}
+
+    # --- Madeiras (Todas usam o valor padrão) ---
+    set {db.xp::oak_log} to {@xp_log_tier_1}
+    set {db.xp::spruce_log} to {@xp_log_tier_1}
+    set {db.xp::birch_log} to {@xp_log_tier_1}
+    set {db.xp::jungle_log} to {@xp_log_tier_1}
+    set {db.xp::acacia_log} to {@xp_log_tier_1}
+    set {db.xp::dark_oak_log} to {@xp_log_tier_1}
+    set {db.xp::mangrove_log} to {@xp_log_tier_1}
+    set {db.xp::cherry_log} to {@xp_log_tier_1}
+    set {db.xp::pale_oak_log} to {@xp_log_tier_1}
+    set {db.xp::crimson_stem} to {@xp_log_tier_1}
+    set {db.xp::warped_stem} to {@xp_log_tier_1}
+
+    # --- Agricultura (Crops) ---
+    set {db.xp::wheat} to {@xp_crop_common}
+    set {db.xp::beetroots} to {@xp_crop_common}
+    set {db.xp::carrots} to {@xp_crop_common}
+    set {db.xp::potatoes} to {@xp_crop_common}
+    set {db.xp::melon} to {@xp_crop_rare}
+    set {db.xp::pumpkin} to {@xp_crop_rare}
+    set {db.xp::cocoa} to {@xp_crop_common}
+    set {db.xp::sugar_cane} to {@xp_crop_common}
+    set {db.xp::bamboo} to {@xp_crop_common}
+    set {db.xp::sweet_berry_bush} to {@xp_crop_common}
+    set {db.xp::nether_wart} to {@xp_crop_rare}
+    set {db.xp::cactus} to {@xp_crop_common}
+    set {db.xp::brown_mushroom} to {@xp_crop_common}
+    set {db.xp::red_mushroom} to {@xp_crop_common}
+    set {db.xp::crimson_fungus} to {@xp_crop_rare}
+    set {db.xp::warped_fungus} to {@xp_crop_rare}
+    set {db.xp::torchflower} to {@xp_crop_epic}
+    set {db.xp::pitcher_plant} to {@xp_crop_epic}
 
     # 3. RANKS (Essencial para o Perfil e Vida)
     set {db.rank.1.1.name} to {@rank_1_1_name}
@@ -436,5 +571,9 @@ on load:
     set {db.rank.5.5.name} to {@rank_5_5_name}
     set {db.rank.5.5.lvl} to {@rank_5_5_lvl}
     set {db.rank.5.5.hp} to {@rank_5_5_hp}
+
+    set {db.rank.6.1.name} to {@rank_6_1_name}
+    set {db.rank.6.1.lvl} to {@rank_6_1_lvl}
+    set {db.rank.6.1.hp} to {@rank_6_1_hp}
 
     send " <#f1c40f>[DATABASE] <#bdc3c7>CARREGAMENTO TOTAL CONCLUÍDO! (Mobs, Minérios e Ranks)" to console

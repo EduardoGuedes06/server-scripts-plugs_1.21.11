@@ -16,7 +16,7 @@ function checkLevelUp(p: player):
     set {level::%{_p}%} to calcularNivel({_p})
     
     if {level::%{_p}%} > {_old_level}:
-        launch "BALL" firework at {_p} timed 1 with colors "YELLOW" and "WHITE"
+        launch ball firework colored yellow and white at {_p} timed 1
         send title "<#f1c40f>⭐ NÍVEL %{level::%{_p}%}% ⭐" with subtitle "<#bdc3c7>Sua lenda cresce..." to {_p} for 5 seconds
         play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
         applyAtributos({_p})
@@ -37,6 +37,8 @@ function addGlobalXP(p: player, amount: number, type: text, msg: text = ""):
         add {_amount} to {xp.cat.craft::%{_p}%}
     else if {_type} is "WOOD":
         add {_amount} to {xp.cat.wood::%{_p}%}
+    else if {_type} is "ENCHANT":
+        add {_amount} to {xp.cat.enchant::%{_p}%}
     else if {_type} is "MISSION":
         # Missão mantém o som de desafio pois é especial
         play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to {_p}
@@ -60,8 +62,8 @@ function addGlobalXP(p: player, amount: number, type: text, msg: text = ""):
     
     # Histórico
     add "<#7f8c8d>[%now%] <#f1c40f>%{_final_msg}% <#2ecc71>(+%{_amount}% XP)" to {history::%{_p}%::*}
-    if size of {history::%{_p}%::*} > 30:
-        remove first element of {history::%{_p}%::*}
+    if size of {history::%{_p}%::*} > 45:
+        delete {history::%{_p}%::1}
     
     checkLevelUp({_p})
 
@@ -72,12 +74,15 @@ function applyAtributos(p: player):
     # Lógica de HP baseada nas variáveis carregadas pelo DATABASE
     # Se a DB não carregou, usa padrão 10
     
+    # ASCENDENTE (Rank 6 — extensão)
+    if {_lv} >= {db.rank.6.1.lvl}:
+        set max health of {_p} to (10 + {db.rank.6.1.hp})
     # LENDÁRIO (Rank 5)
-    if {_lv} >= {db.rank.5.5.lvl}:
+    else if {_lv} >= {db.rank.5.5.lvl}:
         set max health of {_p} to (10 + {db.rank.5.5.hp})
     else if {_lv} >= {db.rank.5.1.lvl}:
         set max health of {_p} to (10 + {db.rank.5.1.hp})
-        
+
     # VETERANO (Rank 4)
     else if {_lv} >= {db.rank.4.1.lvl}:
         set max health of {_p} to (10 + {db.rank.4.1.hp})
@@ -102,8 +107,6 @@ function applyAtributos(p: player):
 on inventory click:
     if name of event-inventory contains "PAINEL" or "ESTATÍSTICAS" or "HERÓI" or "JORNADA" or "METAS" or "CENTRAL":
         cancel event
-        if cursor item is not air:
-            set cursor item to air
 
 # --- Motor de Missões ---
 function getMissaoSecundaria(p: player) :: text:
@@ -119,8 +122,11 @@ every 5 seconds:
         # O arquivo database deve exportar os nomes nas options {@rank_X_X_name}
         # Aqui lemos as variaveis {db.rank.X.X.name}
         
+        # Rank 6 (extensão)
+        if {_lv} >= {db.rank.6.1.lvl}:
+            set {title.rank::%loop-player%} to {db.rank.6.1.name}
         # Rank 5
-        if {_lv} >= {db.rank.5.5.lvl}:
+        else if {_lv} >= {db.rank.5.5.lvl}:
             set {title.rank::%loop-player%} to {db.rank.5.5.name}
         else if {_lv} >= {db.rank.5.1.lvl}:
             set {title.rank::%loop-player%} to {db.rank.5.1.name}

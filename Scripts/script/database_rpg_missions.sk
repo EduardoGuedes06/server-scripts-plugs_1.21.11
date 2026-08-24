@@ -186,5 +186,5 @@ command /resetarmissoes:
         start_mission(player, "iniciante_1")
         send "&cSuas missões foram reiniciadas."
 
-on skript load:
+on load:
     send "&a[RPG] database_rpg_missions.sk carregado com sucesso!" to console

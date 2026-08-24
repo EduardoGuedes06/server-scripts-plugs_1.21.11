@@ -1,0 +1,99 @@
+[18:15:59 INFO]: [ImageFrame] Registered ImageMapLoader imageframe:url_static_overlay
+[18:15:59 INFO]: [ImageFrame] Registered ImageMapLoader imageframe:non_updatable_static
+[18:15:59 INFO]: [ImageFrame] Registered MediaLoader imageframe:gif_reader to ImageMapLoader imageframe:url_animated
+[18:15:59 INFO]: [ImageFrame] Registered MediaLoader imageframe:imageio to ImageMapLoader imageframe:url_static
+[18:15:59 INFO]: [ImageFrame] Registered MediaLoader imageframe:imageio to ImageMapLoader imageframe:url_static_overlay
+[18:15:59 INFO]: [ImageFrame] ImageFrame has been Enabled!
+[18:15:59 INFO]: [FancyHolograms] Enabling FancyHolograms v2.9.1
+[18:15:59 INFO]: [FancyHolograms] (Server thread) INFO: Successfully enabled FancyHolograms version 2.9.1
+[18:15:59 INFO]: [InstaRestockSpigot] Enabling InstaRestockSpigot v0.0.2
+[18:15:59 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+[18:15:59 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+[18:15:59 INFO]: [FancyHolograms] (FancyHolograms-Holograms) WARN: No holograms section found in config
+[18:15:59 INFO]: [InstaRestockSpigot] InstaRestock has been enabled!
+[18:15:59 INFO]: [Sit] Enabling Sit v1.7.1
+[18:15:59 INFO]: [spark] Starting background profiler...
+[18:16:00 INFO]: Starting GS4 status listener
+[18:16:00 INFO]: Thread Query Listener started
+[18:16:00 INFO]: Query running on 0.0.0.0:32410
+[18:16:00 INFO]: Running delayed init tasks
+[18:16:00 INFO]: [Skript] Loading variables...
+[18:16:00 INFO]: [Skript] Loaded 26184 variables in 0.4 seconds
+[18:16:01 INFO]: [Skript] Line 108: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Abates: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71> %{_xp_total}% XP", ""
+[18:16:01 INFO]:     Line: set slot {_slot} of {_gui} to {_icon} named "<#e74c3c><b>%loop-value%</b>" with lore "", " <#bdc3c7>Abates: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71> %{_xp_total}% XP", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 112: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': " <#7f8c8d>O Bestiário está vazio.", " <#7f8c8d>Vá caçar algo!"
+[18:16:01 INFO]:     Line: set slot 22 of {_gui} to barrier named "<#c0392b>Nenhum registro" with lore " <#7f8c8d>O Bestiário está vazio.", " <#7f8c8d>Vá caçar algo!"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 137: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Minerados: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71> %{_xp_total}% XP", ""
+[18:16:01 INFO]:     Line: set slot {_slot} of {_gui} to {_icon} named "<#3498db><b>%loop-value%</b>" with lore "", " <#bdc3c7>Minerados: <#f1c40f>%{_qtd}%", " <#bdc3c7>Valor Unitário: <#2ecc71>%{_xp_unit}% XP", " <#bdc3c7>XP Total Gerado: <#2ecc71> %{_xp_total}% XP", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 141: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': " <#7f8c8d>O Glossário está vazio.", " <#7f8c8d>Vá minerar algo!"
+[18:16:01 INFO]:     Line: set slot 22 of {_gui} to barrier named "<#c0392b>Nenhum registro" with lore " <#7f8c8d>O Glossário está vazio.", " <#7f8c8d>Vá minerar algo!"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 8: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+[18:16:01 INFO]:     Line: set {_b::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 13: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Veja seu Nível, Título, XP", " <#bdc3c7>e estatísticas de combate.", "", " <#f1c40f>➜ Clique para acessar /perfil", ""
+[18:16:01 INFO]:     Line: set slot 10 of {_gui} to player's skull named "<#f1c40f><b>MEU PERFIL</b>" with lore "", " <#bdc3c7>Veja seu Nível, Título, XP", " <#bdc3c7>e estatísticas de combate.", "", " <#f1c40f>➜ Clique para acessar /perfil", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 15: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Lista de vilas, templos e", " <#bdc3c7>estruturas descobertas.", "", " <#f1c40f>➜ Clique para acessar /estruturas", ""
+[18:16:01 INFO]:     Line: set slot 12 of {_gui} to compass named "<#55efc4><b>DIÁRIO DE VIAGEM</b>" with lore "", " <#bdc3c7>Lista de vilas, templos e", " <#bdc3c7>estruturas descobertas.", "", " <#f1c40f>➜ Clique para acessar /estruturas", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 17: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Veja quem são os 5 maiores", " <#bdc3c7>caçadores de XP do dia.", "", " <#f1c40f>➜ Clique para acessar /ranking", ""
+[18:16:01 INFO]:     Line: set slot 14 of {_gui} to gold ingot named "<#e67e22><b>RANKING DE XP</b>" with lore "", " <#bdc3c7>Veja quem são os 5 maiores", " <#bdc3c7>caçadores de XP do dia.", "", " <#f1c40f>➜ Clique para acessar /ranking", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 21: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Seu próximo passo é:", " <#ecf0f1>%{_missao}%", "", " <#7f8c8d>Siga o Roadmap para evoluir!", ""
+[18:16:01 INFO]:     Line: set slot 13 of {_gui} to book named "<#fab1a0><b>OBJETIVO ATUAL</b>" with lore "", " <#bdc3c7>Seu próximo passo é:", " <#ecf0f1>%{_missao}%", "", " <#7f8c8d>Siga o Roadmap para evoluir!", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 23: (ajuda.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Suba de nível para ganhar", " <#bdc3c7>novos Títulos e Corações.", "", " <#f1c40f>➜ Use /metas para ver prêmios", ""
+[18:16:01 INFO]:     Line: set slot 16 of {_gui} to netherite sword named "<#e74c3c><b>SISTEMA RPG</b>" with lore "", " <#bdc3c7>Suba de nível para ganhar", " <#bdc3c7>novos Títulos e Corações.", "", " <#f1c40f>➜ Use /metas para ver prêmios", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 12: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+[18:16:01 INFO]:     Line: set {_border::*} to 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 23: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Rank: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", " <#bdc3c7>Nível: <#f1c40f>%{level::%player%}%", "", " <#55efc4>📊 <b>MARCO DE EVOLUÇÃO:</b>", " <#bdc3c7>Progresso: <#2ecc71>%{_xp_atual}%<#7f8c8d>/<#2ecc71>%{_xp_total_prox}% XP", " <#bdc3c7>Faltam: <#e74c3c>%{_falta}% XP para o Lvl %{_prox_lvl}%", ""
+[18:16:01 INFO]:     Line: set slot 13 of {_gui} to player's skull named "<#f1c40f><b>%player%</b>" with lore "", " <#bdc3c7>Rank: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", " <#bdc3c7>Nível: <#f1c40f>%{level::%player%}%", "", " <#55efc4>📊 <b>MARCO DE EVOLUÇÃO:</b>", " <#bdc3c7>Progresso: <#2ecc71>%{_xp_atual}%<#7f8c8d>/<#2ecc71>%{_xp_total_prox}% XP", " <#bdc3c7>Faltam: <#e74c3c>%{_falta}% XP para o Lvl %{_prox_lvl}%", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 26: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Seu Título: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", "", " <#e67e22>PRÓXIMOS DESBLOQUEIOS:", " <#bdc3c7>• Nível %{db.rank.2.1.lvl}%: <#f1c40f>%{db.rank.2.1.name}%", " <#bdc3c7>• Nível %{db.rank.3.1.lvl}%: <#f1c40f>%{db.rank.3.1.name}%", " <#bdc3c7>• Nível %{db.rank.4.1.lvl}%: <#f1c40f>%{db.rank.4.1.name}%", "", " <#2ecc71>➜ Clique para ver a progressão completa"
+[18:16:01 INFO]:     Line: set slot 4 of {_gui} to gold ingot named "<#f1c40f><b>ÁRVORE DE TÍTULOS</b>" with lore "", " <#bdc3c7>Seu Título: <#f1c40f>%{title.rank::%player%} ? "Iniciante"%", "", " <#e67e22>PRÓXIMOS DESBLOQUEIOS:", " <#bdc3c7>• Nível %{db.rank.2.1.lvl}%: <#f1c40f>%{db.rank.2.1.name}%", " <#bdc3c7>• Nível %{db.rank.3.1.lvl}%: <#f1c40f>%{db.rank.3.1.name}%", " <#bdc3c7>• Nível %{db.rank.4.1.lvl}%: <#f1c40f>%{db.rank.4.1.name}%", "", " <#2ecc71>➜ Clique para ver a progressão completa"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 30: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Locais Descobertos: <#f1c40f>%{_s_count}%", "", " <#7f8c8d>Acesse as coordenadas das vilas", " <#7f8c8d>e templos que você explorou.", "", " <#2ecc71>➜ Clique para abrir o Diário"
+[18:16:01 INFO]:     Line: set slot 22 of {_gui} to map named "<#55efc4><b>DIÁRIO DE VIAGEM</b>" with lore "", " <#bdc3c7>Locais Descobertos: <#f1c40f>%{_s_count}%", "", " <#7f8c8d>Acesse as coordenadas das vilas", " <#7f8c8d>e templos que você explorou.", "", " <#2ecc71>➜ Clique para abrir o Diário"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 33: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de tudo que você já minerou.", "", " <#7f8c8d>XP Total Mineração: <#f1c40f>%{xp.cat.mining::%player%} ? 0%", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+[18:16:01 INFO]:     Line: set slot 29 of {_gui} to netherite pickaxe named "<#3498db><b>GLOSSÁRIO DE MINERAÇÃO</b>" with lore "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de tudo que você já minerou.", "", " <#7f8c8d>XP Total Mineração: <#f1c40f>%{xp.cat.mining::%player%} ? 0%", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 40: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>K/D Ratio: <#e74c3c>%{_kd}%", " <#bdc3c7>Mortes: <#c0392b>%{_deaths}%", "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de todas as suas vítimas.", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+[18:16:01 INFO]:     Line: set slot 31 of {_gui} to netherite sword named "<#e74c3c><b>BESTIÁRIO DE COMBATE</b>" with lore "", " <#bdc3c7>K/D Ratio: <#e74c3c>%{_kd}%", " <#bdc3c7>Mortes: <#c0392b>%{_deaths}%", "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de todas as suas vítimas.", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 43: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#7f8c8d>XP Acumulado:", " <#bdc3c7>• Engenharia: <#f1c40f>%{xp.cat.craft::%player%} ? 0%", ""
+[18:16:01 INFO]:     Line: set slot 33 of {_gui} to crafting table named "<#a29bfe><b>ENGENHARIA E ARCANISMO</b>" with lore "", " <#7f8c8d>XP Acumulado:", " <#bdc3c7>• Engenharia: <#f1c40f>%{xp.cat.craft::%player%} ? 0%", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 60: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", {_lore_final::*}, ""
+[18:16:01 INFO]:     Line: set slot 40 of {_gui} to book named "<#fab1a0><b>CRÔNICAS RECENTES</b>" with lore "", {_lore_final::*}, ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 152: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Nível 1 a 10", " <#bdc3c7>O início da jornada.", ""
+[18:16:01 INFO]:     Line: set slot 10 of {_m} to wooden sword named "<#55efc4>%{db.rank.1.1.name}% (I ao V)" with lore "", " <#bdc3c7>Nível 1 a 10", " <#bdc3c7>O início da jornada.", ""
+[18:16:01 INFO]:
+[18:16:01 INFO]: [Skript] Line 155: (perfil.sk)
+[18:16:01 INFO]:     List is missing 'and' or 'or', defaulting to 'and': "", " <#bdc3c7>Requisito: Nível %{db.rank.2.1.lvl}%", " <#bdc3c7>Bônus: <#f1c40f>Speed I

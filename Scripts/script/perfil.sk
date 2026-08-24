@@ -39,13 +39,28 @@ command /perfil [<text>]:
         
         set slot 31 of {_gui} to netherite sword named "<#e74c3c><b>BESTIÁRIO DE COMBATE</b>" with lore "", " <#bdc3c7>K/D Ratio: <#e74c3c>%{_kd}%", " <#bdc3c7>Mortes: <#c0392b>%{_deaths}%", "", " <#bdc3c7>Consulte o histórico detalhado", " <#bdc3c7>de todas as suas vítimas.", "", " <#2ecc71>➜ Clique para ver o Relatório Detalhado"
 
-        # --- SLOT 33: ENGENHARIA ---
-        set slot 33 of {_gui} to crafting table named "<#a29bfe><b>ENGENHARIA E ARCANISMO</b>" with lore "", " <#7f8c8d>XP Acumulado:", " <#bdc3c7>• Engenharia: <#f1c40f>%{xp.cat.craft::%player%} ? 0%", ""
+        # --- SLOT 32: LENHA ---
+        set slot 32 of {_gui} to golden axe named "<#27ae60><b>REGISTO DE LENHA</b>" with lore "", " <#bdc3c7>Troncos e eixos cortados.", "", " <#7f8c8d>XP Lenha: <#f1c40f>%{xp.cat.wood::%player%} ? 0%", "", " <#2ecc71>➜ Clique para o relatório", ""
+
+        # --- SLOT 33: ENGENHARIA / ARCANO ---
+        set slot 33 of {_gui} to crafting table named "<#a29bfe><b>OFICINA & ARCANO</b>" with lore "", " <#bdc3c7>• Oficina: <#f1c40f>%{xp.cat.craft::%player%} ? 0%", " <#bdc3c7>• Encantamentos: <#f1c40f>%{xp.cat.enchant::%player%} ? 0%", " <#bdc3c7>• Exploração: <#f1c40f>%{xp.cat.explore::%player%} ? 0%", ""
 
         # --- SLOT 40: CRÔNICAS RECENTES ---
         set {_h::*} to {history::%player%::*}
-        set slot 40 of {_gui} to book named "<#fab1a0><b>CRÔNICAS RECENTES</b>" with lore "", (reversed {_h::*}), ""
+        
+        set {_total} to size of {_h::*}
+        set {_lista::*} to ""
+        
+        set {_inicio} to {_total} - 11
+        if {_inicio} < 1:
+            set {_inicio} to 1
+            
+        loop integers from {_inicio} to {_total}:
+            add {_h::%loop-value%} to {_lista::*}
+            
+        set {_lore_final::*} to reversed {_lista::*}
 
+        set slot 40 of {_gui} to book named "<#fab1a0><b>CRÔNICAS RECENTES</b>" with lore "", {_lore_final::*}, ""
         open {_gui} to player
 
 # ======================================================
@@ -62,9 +77,11 @@ on inventory click:
             openMiningDetail(player)
         if index of event-slot is 31:
             openCombatDetail(player)
+        if index of event-slot is 32:
+            openWoodDetail(player)
             
     # Bloqueia cliques nos sub-menus também
-    if name of event-inventory contains "Bestiário" or "Glossário" or "ÁRVORE DE TÍTULOS":
+    if name of event-inventory contains "Bestiário" or "Glossário" or "LENHA" or "ÁRVORE DE TÍTULOS":
         cancel event
         if event-item is arrow named "<#f1c40f>Voltar":
             execute player command "/perfil"
@@ -131,6 +148,28 @@ function openMiningDetail(p: player):
     set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar"
     open {_gui} to {_p}
 
+# --- LENHA DETALHADA ---
+function openWoodDetail(p: player):
+    set {_gui} to a new chest inventory with 6 rows named "<#27ae60><b>REGISTO DE LENHA</b>"
+    set {_slot} to 0
+    loop indices of {db.xp::*}:
+        set {_bid} to loop-value
+        if ({_bid} contains "log") or ({_bid} contains "stem"):
+            set {_qtd} to {stats.block::%{_p}%::%{_bid}%} ? 0
+            if {_qtd} > 0:
+                set {_xp_unit} to {db.xp::%{_bid}%}
+                set {_xp_total} to {_qtd} * {_xp_unit}
+                set {_disp} to {db.name::%{_bid}%} ? {_bid}
+                set {_item_name} to {_bid}
+                replace all "_" with " " in {_item_name}
+                set {_icon} to ({_item_name} parsed as item) ? oak log
+                set slot {_slot} of {_gui} to {_icon} named "<#27ae60><b>%{_disp}%</b>" with lore "", " <#bdc3c7>Cortado: <#f1c40f>%{_qtd}%", " <#bdc3c7>XP/unidade: <#2ecc71>%{_xp_unit}%", " <#bdc3c7>XP total: <#2ecc71>+%{_xp_total}%", ""
+                add 1 to {_slot}
+    if {_slot} is 0:
+        set slot 22 of {_gui} to barrier named "<#c0392b>Nenhum registro" with lore " <#7f8c8d>Corte troncos para preencher este diário."
+    set slot 49 of {_gui} to arrow named "<#f1c40f>Voltar"
+    open {_gui} to {_p}
+
 # --- MENU DE METAS ---
 command /metas:
     trigger:
@@ -150,6 +189,8 @@ command /metas:
 
         # Rank 5: Lendário
         set slot 24 of {_m} to netherite sword named "<#e74c3c><b>%{db.rank.5.1.name}% (O Ápice)</b>" with lore "", " <#bdc3c7>Requisito: Nível %{db.rank.5.1.lvl}%", " <#bdc3c7>Status: <#e74c3c>Semideus do Servidor", ""
+
+        set slot 33 of {_m} to netherite block named "<#9b59b6><b>%{db.rank.6.1.name}%</b>" with lore "", " <#bdc3c7>Além do Lendário — nível %{db.rank.6.1.lvl}%+", " <#bdc3c7>Bónus: <#f1c40f>+%{db.rank.6.1.hp}% corações (HP)", ""
         
         set slot 40 of {_m} to arrow named "<#f1c40f>Voltar"
         open {_m} to player
