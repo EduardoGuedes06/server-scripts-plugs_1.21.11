@@ -1,0 +1,46 @@
+command /livro:
+    description: Pega o manual do servidor de novo.
+    trigger:
+        set {_livro} to a written book
+        set name of {_livro} to "&4&lMANUAL PRA IDIOTAS"
+        set author of {_livro} to "BEBEDORDESPERMA!"
+        
+        # Página 1: Introdução
+        set page 1 of {_livro} to "&4&lPRESTA ATENÇÃO!&r%nl%%nl%&0Bem-vindo a esse inferno de &2Survival RPG&0.%nl%%nl%Aqui você vai farmar e apanhar pra monstro.%nl%%nl%Lê até o final pra não fazer pergunta burra no chat."
+        
+        # Página 2: Índice (Sumário)
+        set page 2 of {_livro} to "&8&lÍNDICE DA MISÉRIA:&r%nl%%nl%&0Pág 3 a 4:&2 Habilidades%nl%&0Pág 5 a 6:&c Monstros%nl%&0Pág 7 a 8:&a Proteção%nl%&0Pág 9:&8 Comandos%nl%%nl%&8>> Vira a página, corno."
+        
+        # Página 3: AuraSkills (Mecânicas)
+        set page 3 of {_livro} to "&b&l🛡️ VAI TRABALHAR&r%nl%%nl%&0Aqui ninguém te dá nada de graça.%nl%%nl%Minere, lute e corte lenha pra ganhar XP passivo.%nl%%nl%Isso vai aumentar sua Vida, Força e Sorte no jogo."
+        
+        # Página 4: AuraSkills (Comandos)
+        set page 4 of {_livro} to "&8&lTELA DE STATUS:&r%nl%%nl%&l/skills&r%nl%&0Abre a porra do menu.%nl%%nl%&l/skills top&r%nl%&0Ranking dos viciados.%nl%%nl%&l/skills profile&r%nl%&0Mostra a sua miséria de status e evolução."
+        
+        # Página 5: LevelledMobs (Parte 1)
+        set page 5 of {_livro} to "&c&l☠️ APANHA CALADO&r%nl%%nl%&0Os monstros não são os lixos do Vanilla.%nl%%nl%Eles têm &cNÍVEL&0 na cabeça.%nl%%nl%Quanto mais longe do Spawn, mais forte o bicho fica."
+        
+        # Página 6: LevelledMobs (Parte 2)
+        set page 6 of {_livro} to "&c&l☠️ CONTINUA...&r%nl%%nl%&0Nível alto significa que o bicho te espanca com facilidade.%nl%%nl%Mas o drop de itens é um absurdo de bom.%nl%%nl%&4Não chora se morrer."
+        
+        # Página 7: Proteção de Baús (Parte 1)
+        set page 7 of {_livro} to "&a&l🔐 PROTEGE A BASE&r%nl%%nl%&0Pra não ser roubado:%nl%%nl%Agacha (Shift) e coloca uma &lPLACA&0 colada no teu baú, na porta ou na fornalha.%nl%%nl%Simples assim."
+        
+        # Página 8: Proteção de Baús (Parte 2)
+        set page 8 of {_livro} to "&a&l🔐 DIVIDIR BAÚ&r%nl%%nl%&0Quer dar acesso pro teu amigo folgado?%nl%%nl%Na placa, escreve:%nl%Linha 1: &8[Private]&0%nl%Linha 2: &8Nick dele&0%nl%%nl%&4Se não proteger e for roubado, o problema é teu."
+        
+        # Página 9: Resumo e Fim
+        set page 9 of {_livro} to "&8&l📜 RESUMÃO&r%nl%%nl%&l/tutorial&r%nl%&0Resumo rápido no chat pra quem tem preguiça.%nl%%nl%&l/livro&r%nl%&0Pega o manual de novo.%nl%%nl%&4Acabou. Vaza e vai jogar!"
+
+        # Verificação robusta: Checa se o player tem espaço antes de enfiar o item nele
+        if player has enough space for 1 written book:
+            give {_livro} to player
+            send "&aVocê recebeu o Manual! Abre o inventário e lê, animal!" to player
+        else:
+            send "&cSeu inventário tá lotado de lixo! Joga algo fora e digita /livro de novo." to player
+
+on first join:
+    wait 4 seconds
+    # Aviso agressivo na tela do jogador
+    send title "&4&lLEIA O LIVRO!" with subtitle "&eOu vai morrer sem saber o porquê, noob!" to player for 5 seconds
+    execute player command "/livro"

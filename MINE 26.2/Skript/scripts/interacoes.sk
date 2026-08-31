@@ -1,0 +1,180 @@
+# ==========================================
+# EVENTO 1: BEM-VINDO DINÂMICO E OFENSIVO
+# ==========================================
+on join:
+    wait 3 seconds
+    
+    # --------------------------------------------------
+    # TIER 3: VICIADOS / TRYHARDS (Nível 30 ou mais)
+    # Espetáculo: Sons épicos e explosões múltiplas
+    # --------------------------------------------------
+    if player's level is greater than or equal to 30:
+        play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to player
+        play sound "entity.ender_dragon.growl" with volume 0.5 and pitch 1 to player
+        launch ball firework colored red at player
+        wait 10 ticks
+        launch star firework colored black and red at player
+        wait 10 ticks
+        launch burst firework colored purple at player
+        
+        set {_msg::1} to "O sem vida social voltou!"
+        set {_msg::2} to "Cuidado, o tryhard suado logou."
+        set {_msg::3} to "Vai tomar um banho, nerdão!"
+        set {_msg::4} to "Sua cadeira gamer tá pedindo socorro."
+        set {_msg::5} to "Level alto, mas continua sendo corno."
+        set {_msg::6} to "O vício em bloco quadrado chegou."
+
+    # --------------------------------------------------
+    # TIER 2: JOGADORES MEDÍOCRES (Nível 10 a 29)
+    # Espetáculo: Som normal e 1 foguetinho humilde
+    # --------------------------------------------------
+    else if player's level is greater than or equal to 10:
+        play sound "entity.player.levelup" with volume 1 and pitch 0.8 to player
+        launch ball firework colored yellow at player
+        
+        set {_msg::1} to "Tentando deixar de ser noob..."
+        set {_msg::2} to "Sobreviveu mais um dia, milagre."
+        set {_msg::3} to "Tá farmando ou tá dormindo, caralho?"
+        set {_msg::4} to "Mais ou menos inútil hoje."
+        set {_msg::5} to "O lixo reciclável chegou no mapa."
+        set {_msg::6} to "Sai da base e vai lutar, medroso."
+
+    # --------------------------------------------------
+    # TIER 1: LIXO COMPLETO (Nível 0 a 9)
+    # Espetáculo: Som de aldeão reclamando, zero fogos
+    # --------------------------------------------------
+    else:
+        play sound "entity.villager.no" with volume 1 and pitch 1 to player
+        play sound "block.note_block.bass" with volume 1 and pitch 0.5 to player
+        
+        set {_msg::1} to "Mais um dia sendo inútil..."
+        set {_msg::2} to "Ninguém sentiu sua falta, lixo."
+        set {_msg::3} to "Continua nível baixo, fracassado."
+        set {_msg::4} to "Veio morrer de novo, cego?"
+        set {_msg::5} to "Bem-vindo de volta pro fundo do poço."
+        set {_msg::6} to "Chegou a poeira cósmica do servidor."
+
+    # Sorteia uma das frases de acordo com o nível que o cara tá
+    set {_escolhida} to random element out of {_msg::*}
+    
+    # Exibe o título na tela
+    send title "&2&lBEM-VINDO DE VOLTA" with subtitle "&e%{_escolhida}%" to player for 4 seconds
+    
+    # Mensagem no chat com os status (Score)
+    send "&8&m                                                  " to player
+    send " &6&lDADOS DO LIXO ESPACIAL:" to player
+    send "" to player
+    send " &aSeu Nível Vanilla: &f%player's level%" to player
+    send " &aPing atual: &f%player's ping%ms" to player
+    send " &eLembre-se: &fNão faça merda no servidor." to player
+    send "&8&m                                                  " to player
+
+# ==========================================
+# EVENTO 2: LEVEL UP COM FOGOS E 32 OFENSAS
+# ==========================================
+on level change:
+    if player's level > past level:
+        # Efeitos de som e fogos de artifício
+        play sound "ui.toast.challenge_complete" with volume 1 and pitch 1 to player
+        launch ball firework colored red at player
+        
+        # 32 Frases Ofensivas para Level Up
+        set {_up::1} to "Fez o básico, lixoso!"
+        set {_up::2} to "Não fez mais que sua obrigação."
+        set {_up::3} to "Uau, quer um biscoito, seu animal?"
+        set {_up::4} to "Demorou hein, idoso?"
+        set {_up::5} to "Até minha avó upa mais rápido."
+        set {_up::6} to "Grande merda, continua sendo noob."
+        set {_up::7} to "Subiu de nível, mas o QI continua negativo."
+        set {_up::8} to "Parabéns! Ninguém se importa."
+        set {_up::9} to "Nossa, que pro player... SQN!"
+        set {_up::10} to "Ainda toma hit pra zumbi, lixo."
+        set {_up::11} to "Upa de nível, mas não sai da base."
+        set {_up::12} to "Milagre! Pensei que ia ficar no nível zero pra sempre."
+        set {_up::13} to "O servidor até travou com tanta ruindade."
+        set {_up::14} to "Parabéns, agora volta pro buraco que você tava."
+        set {_up::15} to "Fingindo que sabe jogar..."
+        set {_up::16} to "Jogou o dia todo pra upar só isso?"
+        set {_up::17} to "Continua fracassado, mas com número maior."
+        set {_up::18} to "Avisa a mamãe que você upou num joguinho quadrado!"
+        set {_up::19} to "Que evolução, parece até um primata!"
+        set {_up::20} to "Nível novo, mesma falta de habilidade."
+        set {_up::21} to "Aleluia, inútil!"
+        set {_up::22} to "Upou porque o jogo teve pena."
+        set {_up::23} to "Ainda bem, tava me dando vergonha alheia."
+        set {_up::24} to "Agora aguenta os bicho forte, otário."
+        set {_up::25} to "Foco no jogo, corno!"
+        set {_up::26} to "Só upou porque ficou escondido farmando."
+        set {_up::27} to "Cuidado pra não morrer e perder tudo agora."
+        set {_up::28} to "Tá se achando o brabo, né? Lixo."
+        set {_up::29} to "Não vou nem bater palma."
+        set {_up::30} to "Se esforce mais, mendigo de XP."
+        set {_up::31} to "Nível alto, habilidade de uma batata."
+        set {_up::32} to "Parabéns... Bebedor de Esperma!"
+        
+        # Sorteia uma das 32 frases
+        set {_msgUp} to random element out of {_up::*}
+        
+        # Manda na tela do jogador
+        send title "&a&lLEVEL UP! &f(%player's level%)" with subtitle "&e%{_msgUp}%" to player for 5 seconds
+
+# ==========================================
+# EVENTO 3: MORTE COM LOCALIZAÇÃO E 32 OFENSAS
+# ==========================================
+on death of player:
+    # Som humilhante
+    play sound "entity.villager.death" with volume 1 and pitch 0.5 to victim
+    play sound "block.anvil.land" with volume 1 and pitch 0.5 to victim
+    
+    # Captura as coordenadas exatas da morte
+    set {_x} to round(x-coordinate of victim)
+    set {_y} to round(y-coordinate of victim)
+    set {_z} to round(z-coordinate of victim)
+    set {_mundo} to victim's world
+    
+    # 32 Frases Ofensivas para Morte
+    set {_morte::1} to "Foi de arrasta pra cima, seu merda!"
+    set {_morte::2} to "Morreu igual bosta."
+    set {_morte::3} to "Tirou carteira de noob?"
+    set {_morte::4} to "Foi de base, lixoso!"
+    set {_morte::5} to "Rodou, otário!"
+    set {_morte::6} to "Sabe nem clicar no mouse, animal?"
+    set {_morte::7} to "Nasceu pra ser saco de pancada."
+    set {_morte::8} to "Foi de comes e bebes."
+    set {_morte::9} to "Volta pro lobby, corno."
+    set {_morte::10} to "Desinstala o jogo, faz favor."
+    set {_morte::11} to "Olha o nível da criança jogando..."
+    set {_morte::12} to "Vasco ganhou mais um reforço!"
+    set {_morte::13} to "Foi jogar no Vasco, trouxa!"
+    set {_morte::14} to "Conta comprada no camelô, lixo."
+    set {_morte::15} to "Apanhou feio, hein? Vergonha."
+    set {_morte::16} to "Tá jogando com o monitor desligado?"
+    set {_morte::17} to "Nem minha avó morreria pra isso."
+    set {_morte::18} to "Seu lugar é no caixão mesmo."
+    set {_morte::19} to "Foi de arrasta pra baixo!"
+    set {_morte::20} to "Ajoelha e chora, fracassado."
+    set {_morte::21} to "Dormiu no ponto, virou presunto."
+    set {_morte::22} to "Morrer pra isso? Apaga a conta."
+    set {_morte::23} to "Perdeu tudo, se fudeu!"
+    set {_morte::24} to "Virou adubo pro mapa."
+    set {_morte::25} to "Inútil até na hora de sobreviver."
+    set {_morte::26} to "Ruim demais, puta que pariu."
+    set {_morte::27} to "Mão de alface do caralho."
+    set {_morte::28} to "Chora mais, bebê."
+    set {_morte::29} to "CPF cancelado no servidor."
+    set {_morte::30} to "Jogou como nunca, morreu como sempre."
+    set {_morte::31} to "Tropeçou na própria burrice."
+    set {_morte::32} to "Corre pegar teus itens antes que sumam, lixo!"
+    
+    # Sorteia uma frase de morte
+    set {_msgMorte} to random element out of {_morte::*}
+    
+    # Exibe no meio da tela a ofensa
+    send title "&4&lSE FUDEU!" with subtitle "&c%{_msgMorte}%" to victim for 5 seconds
+    
+    # Exibe no chat as coordenadas pra ele não chorar que perdeu os itens
+    send "&8&m                                                  " to victim
+    send " &4&lVOCÊ MORREU, SEU ANIMAL!" to victim
+    send " &cLocal da sua vergonha: &fX: %{_x}% | Y: %{_y}% | Z: %{_z}% &7(%{_mundo}%)" to victim
+    send " &eVai correndo buscar seu loot antes que limpe!" to victim
+    send "&8&m                                                  " to victim

@@ -1,0 +1,71 @@
+# ==========================================
+# 1. MARCAR O CENTRO DO SPAWN
+# ==========================================
+command /centro-guarda:
+    permission: op
+    trigger:
+        set {spawn_centro} to location of player
+        send "&a&l[!] &aCentro do spawn demarcado na sua posição atual!" to player
+
+# ==========================================
+# 2. INVOCAR O GUARDA (DIRETO E SEM BUROCRACIA)
+# ==========================================
+command /criar-guarda:
+    permission: op
+    trigger:
+        if {spawn_centro} is not set:
+            send "&c&l[!] &cFique no centro do spawn e digite /centro-guarda primeiro!" to player
+            stop
+            
+        # Verifica se já existe um guarda vivo
+        set {_ja_existe} to false
+        loop all entities:
+            if loop-entity is an iron golem:
+                if name of loop-entity is "&c&lProteje otario":
+                    set {_ja_existe} to true
+                    stop loop
+        
+        if {_ja_existe} is true:
+            send title "&4&lOPA!" with subtitle "&cO guarda já tá no mapa, caralho!" to player for 3 seconds
+            stop
+            
+        # FORÇA O SPAWN DIRETO NA COORDENADA SALVA
+        spawn 1 iron golem at {spawn_centro}
+        set name of last spawned iron golem to "&c&lProteje otario"
+        
+        send title "&a&lGUARDA INVOCADO" with subtitle "&eProteje otario tá na pista!" to player for 3 seconds
+
+# ==========================================
+# 3. DEMITIR (MATAR) O GUARDA
+# ==========================================
+command /demitir-guarda:
+    permission: op
+    trigger:
+        loop all entities:
+            if loop-entity is an iron golem:
+                if name of loop-entity is "&c&lProteje otario":
+                    delete loop-entity
+        send "&c&l[!] &cO guarda foi demitido (deletado)." to player
+
+# ==========================================
+# 4. REGRAS DE COMBATE (Imortal e Dano Fixo)
+# ==========================================
+on damage:
+    if victim is an iron golem:
+        if name of victim is "&c&lProteje otario":
+            cancel event
+
+    if attacker is an iron golem:
+        if name of attacker is "&c&lProteje otario":
+            set damage to 4 
+
+# ==========================================
+# 5. A COLEIRA INVISÍVEL (Limite de 12x12)
+# ==========================================
+every 2 seconds:
+    if {spawn_centro} is set:
+        loop all entities:
+            if loop-entity is an iron golem:
+                if name of loop-entity is "&c&lProteje otario":
+                    if distance between loop-entity and {spawn_centro} > 6:
+                        teleport loop-entity to {spawn_centro}

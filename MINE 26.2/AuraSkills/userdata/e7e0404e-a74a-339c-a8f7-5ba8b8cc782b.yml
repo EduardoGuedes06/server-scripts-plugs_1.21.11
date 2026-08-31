@@ -1,0 +1,38 @@
+uuid: e7e0404e-a74a-339c-a8f7-5ba8b8cc782b
+skills:
+  auraskills/mining:
+    level: 2
+    xp: 33.4299999999983
+  auraskills/defense:
+    level: 2
+    xp: 37.79937782287598
+  auraskills/fighting:
+    level: 2
+    xp: 387.8999999999998
+  auraskills/enchanting:
+    level: 0
+    xp: 0.0
+  auraskills/archery:
+    level: 0
+    xp: 7.0
+  auraskills/farming:
+    level: 2
+    xp: 274.90000000000043
+  auraskills/fishing:
+    level: 0
+    xp: 0.0
+  auraskills/foraging:
+    level: 3
+    xp: 698.8799999999995
+  auraskills/excavation:
+    level: 1
+    xp: 19.100000000000016
+  auraskills/alchemy:
+    level: 0
+    xp: 0.0
+  auraskills/agility:
+    level: 4
+    xp: 103.67394000000041
+mana: 24.0
+action_bar:
+  idle: true

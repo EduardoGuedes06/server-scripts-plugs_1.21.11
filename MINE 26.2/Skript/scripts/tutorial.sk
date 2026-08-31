@@ -1,0 +1,17 @@
+command /tutorial:
+    trigger:
+        send "&e&m                                                  "
+        send "      &6&lGUIA DO SERVIDOR - SURVIVAL RPG"
+        send ""
+        send "&b&l🛡️ Habilidades e Status"
+        send "&fVocê ganha XP passivamente minerando, lutando e farmando!"
+        send "&fUse &e/skills &fpara ver seus níveis e atributos extras."
+        send ""
+        send "&c&l☠️ Monstros Nivelados"
+        send "&fO mundo é perigoso! Os monstros possuem níveis na cabeça."
+        send "&fQuanto maior o nível, mais fortes eles são e melhores os drops."
+        send ""
+        send "&a&l🔐 Proteção de Baús"
+        send "&fPara proteger seus itens de outros jogadores é simples:"
+        send "&fbasta colocar uma &ePlaca &fcolada no seu baú ou fornalha!"
+        send "&e&m                                                  "

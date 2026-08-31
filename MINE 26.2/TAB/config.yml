@@ -1,0 +1,127 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+      - <#FFFFFF>&m                                                </#FFFF00>
+      - '&6&lHAREM DO GUSTAVO LIMA'
+      - '&r&7Bem-vindo(a) FODIDO, &e%player_name%&7!'
+      - ''
+      - '&#00FFFF📍 Posição: &fX: %player_x% Y: %player_y% Z: %player_z%'
+      - '&#00FF00📶 Ping: &f%player_ping%ms &8| &#FF0000❤ Vida: &f%player_health_rounded%'
+      - ''
+      footer:
+      - ''
+      - '&#FF00FF&l🔥 STATUS RPG 🔥'
+      - '&bNível Total (Power): &f%auraskills_power%'
+      - ''
+      - '&c⚔ Combate: &fLvl %auraskills_fighting% &7[&a%math_2_{auraskills_xp_fighting}%&8/&c%math_2_{auraskills_xp_required_fighting}%&7]'
+      - '&a🏹 Arco: &fLvl %auraskills_archery% &7[&a%math_2_{auraskills_xp_archery}%&8/&c%math_2_{auraskills_xp_required_archery}%&7]'
+      - '&9🛡 Defesa: &fLvl %auraskills_defense% &7[&a%math_2_{auraskills_xp_defense}%&8/&c%math_2_{auraskills_xp_required_defense}%&7]'
+      - '&7⛏ Mineração: &fLvl %auraskills_mining% &7[&a%math_2_{auraskills_xp_mining}%&8/&c%math_2_{auraskills_xp_required_mining}%&7]'
+      - '&2🌿 Agricultura: &fLvl %auraskills_farming% &7[&a%math_2_{auraskills_xp_farming}%&8/&c%math_2_{auraskills_xp_required_farming}%&7]'
+      - '&6🪓 Lenhador: &fLvl %auraskills_foraging% &7[&a%math_2_{auraskills_xp_foraging}%&8/&c%math_2_{auraskills_xp_required_foraging}%&7]'
+      - '&e⛏ Escavação: &fLvl %auraskills_excavation% &7[&a%math_2_{auraskills_xp_excavation}%&8/&c%math_2_{auraskills_xp_required_excavation}%&7]'
+      - '&b🎣 Pesca: &fLvl %auraskills_fishing% &7[&a%math_2_{auraskills_xp_fishing}%&8/&c%math_2_{auraskills_xp_required_fishing}%&7]'
+      - '&d✨ Encantamento: &fLvl %auraskills_enchanting% &7[&a%math_2_{auraskills_xp_enchanting}%&8/&c%math_2_{auraskills_xp_required_enchanting}%&7]'
+      - '&5🧪 Alquimia: &fLvl %auraskills_alchemy% &7[&a%math_2_{auraskills_xp_alchemy}%&8/&c%math_2_{auraskills_xp_required_alchemy}%&7]'
+      - ''
+      - '&aNegros: &f%server_online%'
+      - <#FFFFFF>&m                                                </#FFFF00>
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  invisible-nametags: false
+  sorting-types:
+  - GROUPS:owner,admin,mod,helper,builder,vip,default
+  - PLACEHOLDER_A_TO_Z:%player%
+  case-sensitive-sorting: true
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=disabledworld'
+playerlist-objective:
+  enabled: true
+  value: '%auraskills_power%'
+  fancy-value: '&#00FFFFLvl &f%auraskills_power%'
+  title: '&bRPG'
+  render-type: INTEGER
+  disable-condition: '%world%=disabledworld'
+belowname-objective:
+  enabled: true
+  value: '%health%'
+  fancy-value: '&c%health% ❤'
+  fancy-value-default: NPC
+  title: '&cHealth'
+  disable-condition: '%world%=disabledworld'
+  view-distance: 10
+prevent-spectator-effect:
+  enabled: false
+bossbar:
+  enabled: false
+scoreboard:
+  enabled: false
+layout:
+  enabled: false
+ping-spoof:
+  enabled: false
+global-playerlist:
+  enabled: false
+  update-latency: false
+placeholders:
+  date-format: dd.MM.yyyy
+  time-format: '[HH:mm:ss / h:mm a]'
+  time-offset: 0
+  register-tab-expansion: false
+  locale: pt-BR
+placeholder-output-replacements:
+  '%essentials_vanished%':
+    'yes': '&7| Vanished'
+    'no': ''
+conditions:
+  nick:
+    conditions:
+    - '%player%=%essentials_nickname%'
+    true: '%player%'
+    false: ~%essentials_nickname%
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+  '%server_uptime%': 1000
+  '%server_tps_1_colored%': 1000
+  '%server_unique_joins%': 5000
+  '%player_health%': 200
+  '%player_ping%': 1000
+  '%vault_prefix%': 1000
+  '%rel_factionsuuid_relation_color%': 1000
+assign-groups-by-permissions: false
+primary-group-finding-list:
+- Owner
+- Admin
+- Mod
+- Helper
+- default
+permission-refresh-interval: 1000
+debug: false
+mysql:
+  enabled: false
+proxy-support:
+  enabled: true
+  channel-name-suffix: custom
+  type: PLUGIN
+  plugin:
+    name: RedisBungee
+  redis:
+    url: redis://:password@localhost:6379/0
+  rabbitmq:
+    exchange: plugin
+    url: amqp://guest:guest@localhost:5672/%2F
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+config-version: 7
+per-world-playerlist:
+  enabled: false
+compensate-for-packetevents-bug: false
+use-bukkit-permissions-manager: false
+use-online-uuid-in-tablist: true
